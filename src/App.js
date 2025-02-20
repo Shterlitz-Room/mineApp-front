@@ -1,10 +1,16 @@
 import './App.css';
+import Header from './components/Header/components/Header';
+
 
 function App() {
+  
   return (
-    <h1 class="text-3xl font-bold underline text-red-700">
-      Hello world!
-    </h1>
+    <>
+      <Header/>
+      <h1 className="text-3xl font-bold underline text-red-700">
+        Hello world!
+      </h1>
+    </>
   );
 }
 
