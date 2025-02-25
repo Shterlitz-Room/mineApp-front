@@ -8,21 +8,22 @@ import {
     MenuItem,
     Button,
   } from "@material-tailwind/react";
+import cc from 'classcat';
 
-const Header = () => {
+const Header = ({styles}) => {
     return (
-        <div className="w-full bg-green-500 flex items-center justify-between">
-            <HeaderLogo className="w-16" />
-            <Menu>
-                <MenuHandler>
-                    <Button className='flex gap-4'><SlBookOpen/>Menu<LuMenu/></Button>
-                </MenuHandler>
-                <MenuList>
-                    <MenuItem>Menu Item 1</MenuItem>
-                    <MenuItem>Menu Item 2</MenuItem>
-                    <MenuItem>Menu Item 3</MenuItem>
-                </MenuList>
-            </Menu>
+        <div className={cc([styles, "w-full bg-vertex flex items-center justify-between"])}>
+            <a href="/">
+                <HeaderLogo className="w-16"/>
+            </a>
+            <div className="flex justify-beetwen gap-20">
+                <div className="flex gap-4">
+                    <Button className='bg-ui-kit text-dark rounded-full'>Clans</Button>
+                    <Button className='bg-ui-kit text-dark rounded-full'>Stats</Button>
+                    <Button className='bg-ui-kit text-dark rounded-full'>Map</Button>
+                </div>
+                <Button className='bg-ui-kit text-dark rounded-full'>Log In</Button>
+            </div>
         </div>
     )
 }
