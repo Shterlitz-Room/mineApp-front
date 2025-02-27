@@ -1,10 +1,10 @@
 import { ReactComponent as HeaderLogo } from '../../../assets/icons/HeaderLogo.svg';
-import { FaVk } from "react-icons/fa6"; 
+import { FaVk } from "react-icons/fa6";
 import { FaTelegram } from "react-icons/fa";
 import {
     Button,
     Typography,
-  } from "@material-tailwind/react";
+} from "@material-tailwind/react";
 import cc from 'classcat';
 
 
@@ -36,24 +36,26 @@ const socials = [
     },
 ]
 
-const Footer = ({styles}) => {
+const Footer = ({ styles }) => {
     return (
         <div className={cc([styles, "w-full bg-vertex flex justify-between py-10"])}>
-            <div className="text-center w-1/4 flex flex-col gap-2">
+            <div className="relative text-center w-1/4 flex flex-col gap-2">
                 <Typography variant='h4'>About Us</Typography>
                 <Typography className='text-justify'>
                     Lorem ipsum odor amet, consectetuer adipiscing elit. Et justo hac mollis  massa, penatibus magna sed euismod. Afusce egestas, elementum lacinia  montes sem at.
                 </Typography>
-                <Button className='bg-ui-kit text-dark rounded-full w-auto'>
-                    More
-                </Button>
+                <div className="absolute bottom-0">
+                    <Button className='bg-ui-kit text-dark rounded-full w-auto'>
+                        More
+                    </Button>
+                </div>
             </div>
             <div className="w-1/4 flex flex-col gap-2">
                 {
-                    subLinks.map((item)=>{
-                        
-                        return(
-                            <div className="border-b-2 border-gray-300">
+                    subLinks.map((item, idx) => {
+
+                        return (
+                            <div key={idx} className="border-b-2 border-gray-300">
                                 <a href={item.url}>
                                     {item.title}
                                 </a>
@@ -64,13 +66,13 @@ const Footer = ({styles}) => {
             </div>
             <div className="flex gap-4">
                 {
-                    socials.map((item)=>{
-                        
-                        return(
+                    socials.map((item, idx) => {
+
+                        return (
                             // <div className="">
-                                <a href={item.link}>
-                                    <item.icon className='text-white ml-5 scale-150 origin-center' size={25}/>
-                                </a>
+                            <a key={idx} href={item.link}>
+                                <item.icon className='text-white ml-5 scale-150 origin-center' size={25} />
+                            </a>
                             // </div>
                         )
                     })

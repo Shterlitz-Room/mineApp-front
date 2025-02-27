@@ -1,20 +1,14 @@
 import { ReactComponent as HeaderLogo } from '../../../assets/icons/HeaderLogo.svg';
-import { SlBookOpen } from "react-icons/sl";
-import { LuMenu } from "react-icons/lu";
 import {
-    Menu,
-    MenuHandler,
-    MenuList,
-    MenuItem,
     Button,
-  } from "@material-tailwind/react";
+} from "@material-tailwind/react";
 import cc from 'classcat';
 
-const Header = ({styles}) => {
+const Header = ({ styles }) => {
     return (
         <div className={cc([styles, "w-full bg-vertex flex items-center justify-between"])}>
             <a href="/">
-                <HeaderLogo className="w-16"/>
+                <HeaderLogo className="w-16" />
             </a>
             <div className="flex justify-beetwen gap-20">
                 <div className="flex gap-4">

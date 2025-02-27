@@ -1,13 +1,16 @@
 import { observer } from "mobx-react-lite";
+import NewsShow from "../components/Header/components/news/components/NewsShow";
 
 const HomePage = observer(() => {
 
 
     return (
         <>
-            <h1 className="text-3xl font-bold underline text-red-700">
-                Home Page
-            </h1>
+            <div className="">
+                <div className="">
+                    <NewsShow />
+                </div>
+            </div>
         </>
     )
 })
