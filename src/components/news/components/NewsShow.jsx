@@ -3,6 +3,7 @@ import NewsStore from "../store/NewsStore";
 import NewsItem from "./NewsItem";
 import GeneralNews from "./GeneralNews";
 
+
 const NewsShow = observer(() => {
 
 

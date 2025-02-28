@@ -1,10 +1,10 @@
 import './App.css';
-import Header from './components/Header/components/Header';
 import {Navigate, redirect, Route, Routes, useNavigate} from "react-router-dom";
 import SuspenseWrapper from "./components/SuspenseWrapper/SuspenseWrapper";
 import HomePage from './pages/HomePage';
 import NewsPage from './pages/NewsPage';
-import Footer from './components/Header/components/Footer';
+import Header from './components/Header';
+import Footer from './components/Footer';
 
 function App() {
 

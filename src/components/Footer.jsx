@@ -1,4 +1,3 @@
-import { ReactComponent as HeaderLogo } from '../../../assets/icons/HeaderLogo.svg';
 import { FaVk } from "react-icons/fa6";
 import { FaTelegram } from "react-icons/fa";
 import {
@@ -39,13 +38,13 @@ const socials = [
 const Footer = ({ styles }) => {
     return (
         <div className={cc([styles, "w-full bg-vertex flex justify-between py-10"])}>
-            <div className="relative text-center w-1/4 flex flex-col gap-2">
-                <Typography variant='h4'>About Us</Typography>
-                <Typography className='text-justify'>
-                    Lorem ipsum odor amet, consectetuer adipiscing elit. Et justo hac mollis  massa, penatibus magna sed euismod. Afusce egestas, elementum lacinia  montes sem at.
-                </Typography>
-                <div className="absolute bottom-0">
-                    <Button className='bg-ui-kit text-dark rounded-full w-auto'>
+            <div className="text-left w-1/4 flex flex-col gap-2">
+                    <Typography variant='h4'>About Us</Typography>
+                    <Typography className='text-justify'>
+                        Lorem ipsum odor amet, consectetuer adipiscing elit. Et justo hac mollis  massa, penatibus magna sed euismod. Afusce egestas, elementum lacinia  montes sem at.
+                    </Typography>
+                <div className="">
+                    <Button className='bg-ui-kit text-dark rounded-full'>
                         More
                     </Button>
                 </div>
@@ -69,11 +68,9 @@ const Footer = ({ styles }) => {
                     socials.map((item, idx) => {
 
                         return (
-                            // <div className="">
                             <a key={idx} href={item.link}>
                                 <item.icon className='text-white ml-5 scale-150 origin-center' size={25} />
                             </a>
-                            // </div>
                         )
                     })
                 }

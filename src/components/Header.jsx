@@ -1,4 +1,4 @@
-import { ReactComponent as HeaderLogo } from '../../../assets/icons/HeaderLogo.svg';
+import { ReactComponent as HeaderLogo } from './../assets/icons/HeaderLogo.svg';
 import {
     Button,
 } from "@material-tailwind/react";

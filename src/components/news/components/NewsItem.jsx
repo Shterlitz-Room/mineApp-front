@@ -3,11 +3,10 @@ import NewsStore from "../store/NewsStore";
 import { Button } from "@material-tailwind/react";
 import { Link } from "react-router-dom";
 
-const GeneralNews = observer(({ news }) => {
+const NewsItem = observer(({ news, id }) => {
+
 
     let htmlContent = NewsStore.markup(news.content)
-    console.log(news);
-
     return (
         <>
             <div className="bg-primary rounded-lg">
@@ -19,7 +18,7 @@ const GeneralNews = observer(({ news }) => {
                     <div className="flex justify-between pt-3">
                         <div className="relative">
                             <div className={"text-normal font-normal"} dangerouslySetInnerHTML={htmlContent} />
-                            <Link to={`/news/${news.id}`}>
+                            <Link to={`/news/${id}`}>
                                 <div className="absolute bottom-0 ">
                                     <Button className='bg-ui-kit text-dark rounded-full'>
                                         More
@@ -28,7 +27,7 @@ const GeneralNews = observer(({ news }) => {
                             </Link>
                         </div>
                         <img
-                            className="h-56 w-1/2 rounded-lg object-cover object-center shadow-xl shadow-blue-gray-900/50"
+                            className="h-56 w-1/3 rounded-lg object-cover object-center shadow-xl shadow-blue-gray-900/50"
                             src="https://images.unsplash.com/photo-1682407186023-12c70a4a35e0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2832&q=80"
                             alt="nature image"
                         />
@@ -39,4 +38,4 @@ const GeneralNews = observer(({ news }) => {
     )
 })
 
-export default GeneralNews
+export default NewsItem
