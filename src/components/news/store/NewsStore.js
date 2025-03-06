@@ -33,6 +33,24 @@ class NewsStore {
             content: '#### Заголовок четвёртого уровня\n> Это цитата',
             created_at: dayjs().format(dayjsRuDefaultDateTimeFormat),
             updated_at: dayjs().format(dayjsRuDefaultDateTimeFormat),
+        },
+        {
+            title: 'Четвертая новость', 
+            content: '## Заголовок второго уровня\nЭто **жирный текст** и это *курсив*.\n- Пункт 1\n- Пункт 2\n[Ссылка на Google](https://google.com)',
+            created_at: dayjs().format(dayjsRuDefaultDateTimeFormat),
+            updated_at: dayjs().format(dayjsRuDefaultDateTimeFormat),
+        },
+        {
+            title: 'Пятая новость', 
+            content: '### Заголовок третьего уровня\nЭто пример кода:\n```python\nprint("Hello, World!")\n```',
+            created_at: dayjs().format(dayjsRuDefaultDateTimeFormat),
+            updated_at: dayjs().format(dayjsRuDefaultDateTimeFormat),
+        },
+        {
+            title: 'Шестая новость', 
+            content: '#### Заголовок четвёртого уровня\n> Это цитата',
+            created_at: dayjs().format(dayjsRuDefaultDateTimeFormat),
+            updated_at: dayjs().format(dayjsRuDefaultDateTimeFormat),
         }
     ]
 
