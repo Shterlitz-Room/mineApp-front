@@ -52,8 +52,6 @@ class NewsStore {
         }
     ]
 
-
-    isLoading = false
     news = []
     generalNews = {}
 

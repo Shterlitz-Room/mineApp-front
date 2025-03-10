@@ -10,7 +10,7 @@ export const Pagination = observer(({ data, RenderComponent, pageLimit, dataLimi
 
   // Обновляем данные в хранилище, если они изменились
   useEffect(() => {
-    runInAction(()=>{
+    runInAction(() => {
       paginationStore.data = data;
       paginationStore.updatePages()
     })
@@ -18,13 +18,13 @@ export const Pagination = observer(({ data, RenderComponent, pageLimit, dataLimi
 
   return (
     <div>
-    
-      <PaginationUIControl paginationStore={paginationStore}/>
+
+      <PaginationUIControl paginationStore={paginationStore} />
 
       <div className="flex flex-col gap-4 mb-4">
         {
           paginationStore.getPaginatedData().map((news, idx) => {
-            return(
+            return (
               <RenderComponent news={news} id={idx} key={idx} />
             )
           }
@@ -32,7 +32,7 @@ export const Pagination = observer(({ data, RenderComponent, pageLimit, dataLimi
         }
       </div>
 
-      <PaginationUIControl paginationStore={paginationStore}/>
+      <PaginationUIControl paginationStore={paginationStore} />
     </div>
   );
 });

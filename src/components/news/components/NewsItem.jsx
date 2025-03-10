@@ -20,7 +20,7 @@ const NewsItem = observer(({ news, id, styles }) => {
                         <div className="relative">
                             <div className={"text-normal font-normal"} dangerouslySetInnerHTML={htmlContent} />
                             <Link to={`/news/${id}`}>
-                                <div className={cc({"absolute bottom-0 ": !styles})}>
+                                <div className={cc({ "absolute bottom-0 ": !styles })}>
                                     <Button className='bg-ui-kit text-dark rounded-full mt-4'>
                                         More
                                     </Button>

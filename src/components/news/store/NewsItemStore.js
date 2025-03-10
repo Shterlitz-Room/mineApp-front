@@ -20,9 +20,9 @@ export default class NewsItemStore {
         return dayjs(this.updated_at).format(dayjsRuDefaultDateTimeFormat);
     }
 
-    get sliceContent(){
+    get sliceContent() {
         let htmlContent = this.markup.__html
-        let slice = htmlContent.slice(0, this.charLimit)     
+        let slice = htmlContent.slice(0, this.charLimit)
         return htmlContent.length >= this.charLimit ? slice + '...' : slice
     }
 

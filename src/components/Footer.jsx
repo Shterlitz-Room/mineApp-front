@@ -39,10 +39,10 @@ const Footer = ({ styles }) => {
     return (
         <div className={cc([styles, "w-full bg-vertex flex justify-between py-10"])}>
             <div className="text-left w-1/4 flex flex-col gap-2">
-                    <Typography variant='h4'>About Us</Typography>
-                    <Typography className='text-justify'>
-                        Lorem ipsum odor amet, consectetuer adipiscing elit. Et justo hac mollis  massa, penatibus magna sed euismod. Afusce egestas, elementum lacinia  montes sem at.
-                    </Typography>
+                <Typography variant='h4'>About Us</Typography>
+                <Typography className='text-justify'>
+                    Lorem ipsum odor amet, consectetuer adipiscing elit. Et justo hac mollis  massa, penatibus magna sed euismod. Afusce egestas, elementum lacinia  montes sem at.
+                </Typography>
                 <div className="">
                     <Button className='bg-ui-kit text-dark rounded-full'>
                         More
