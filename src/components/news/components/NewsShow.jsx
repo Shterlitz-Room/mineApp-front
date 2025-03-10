@@ -1,10 +1,14 @@
 import { observer } from "mobx-react-lite";
 import NewsStore from "../store/NewsStore";
 import NewsItem from "./NewsItem";
-import GeneralNews from "./GeneralNews";
 import { Pagination } from "../../Pagination/components/Pagination";
 
 const NewsShow = observer(() => {
+
+    const generalStyles = {
+        title: "text-2xl font-bold",
+        datetime: "text-md font-bold",
+    }
 
     return (
         <>
@@ -13,7 +17,7 @@ const NewsShow = observer(() => {
                     Последняя новость
                 </h2>
 
-                <GeneralNews news={NewsStore.generalNews} />
+                <NewsItem news={NewsStore.generalNews} styles={generalStyles} />
 
                 <h2 className="text-3xl font-bold underline text-red-700 text-center p-5">
                     Архив

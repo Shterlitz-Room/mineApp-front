@@ -1,26 +1,27 @@
 import { observer } from "mobx-react-lite";
 import { Button } from "@material-tailwind/react";
 import { Link } from "react-router-dom";
+import cc from "classcat";
 
-const NewsItem = observer(({ news, id }) => {
+const NewsItem = observer(({ news, id, styles }) => {
 
     let htmlContent = news.markup
     htmlContent.__html = news.sliceContent
-   
+
     return (
         <>
             <div className="bg-primary rounded-lg">
                 <div className="p-5">
                     <div className="flex items-center justify-between">
-                        <h2>{news.title}</h2>
-                        <p>{news.created_at}</p>
+                        <h2 className={cc([styles?.title])}>{news.title}</h2>
+                        <p className={cc([styles?.datetime])}>{news.created_at}</p>
                     </div>
                     <div className="flex justify-between pt-3">
                         <div className="relative">
                             <div className={"text-normal font-normal"} dangerouslySetInnerHTML={htmlContent} />
                             <Link to={`/news/${id}`}>
-                                <div className="absolute bottom-0 ">
-                                    <Button className='bg-ui-kit text-dark rounded-full'>
+                                <div className={cc({"absolute bottom-0 ": !styles})}>
+                                    <Button className='bg-ui-kit text-dark rounded-full mt-4'>
                                         More
                                     </Button>
                                 </div>
