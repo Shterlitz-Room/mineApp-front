@@ -1,13 +1,11 @@
 import { makeAutoObservable } from "mobx";
-import { marked } from "marked";
 import dayjs from "dayjs";
 import { dayjsRuDefaultDateTimeFormat } from "../../../Utils";
-
-
+import NewsItemStore from "./NewsItemStore";
 
 class NewsStore {
 
-    generalNews = {
+    testGeneralNews = {
         title: 'Последняя новость', 
         content: ' # Крупное обновление в мире технологий:\nКомпания MineIT представляет новый продукт\n## Введение\nСегодня, **10 октября 2023 года**, компания **MineIT** объявила о выпуске своего нового продукта — **MineOS 2.0**. Это крупное обновление обещает революционизировать подход к управлению данными и автоматизации процессов в горнодобывающей промышленности.\n## Основные особенности MineOS 2.0\n### 1. Улучшенный интерфейс\nНовая версия операционной системы предлагает полностью переработанный пользовательский интерфейс, который стал более интуитивным и удобным для пользователей. Вот как это выглядит:\n # Крупное обновление в мире технологий:\nКомпания MineIT представляет новый продукт\n## Введение\nСегодня, **10 октября 2023 года**, компания **MineIT** объявила о выпуске своего нового продукта — **MineOS 2.0**. Это крупное обновление обещает революционизировать подход к управлению данными и автоматизации процессов в горнодобывающей промышленности.\n## Основные особенности MineOS 2.0\n### 1. Улучшенный интерфейс\nНовая версия операционной системы предлагает полностью переработанный пользовательский интерфейс, который стал более интуитивным и удобным для пользователей. Вот как это выглядит:',
         created_at: dayjs().format(dayjsRuDefaultDateTimeFormat),
@@ -55,16 +53,23 @@ class NewsStore {
     ]
 
 
-    markup(content) {
-        return { __html: marked(content) };
-    }
+    isLoading = false
+    news = []
+    generalNews = {}
+    pageLimit = 5
+    dataLimit = 3
 
-    get updateTime() {
-        return dayjs(this.updated_at).format(dayjsRuDefaultDateTimeFormat);
+    fetchNews(){      
+        return this.testNews.map((item)=>{
+            this.news.push(new NewsItemStore(item))
+        })        
     }
 
     constructor(){
         makeAutoObservable(this)
+
+        this.generalNews = new NewsItemStore(this.testGeneralNews)
+        this.fetchNews()
     }
 }
 

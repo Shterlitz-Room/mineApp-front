@@ -5,8 +5,6 @@ import { Link } from "react-router-dom";
 
 const NewsItem = observer(({ news, id }) => {
 
-
-    let htmlContent = NewsStore.markup(news.content)
     return (
         <>
             <div className="bg-primary rounded-lg">
@@ -17,7 +15,7 @@ const NewsItem = observer(({ news, id }) => {
                     </div>
                     <div className="flex justify-between pt-3">
                         <div className="relative">
-                            <div className={"text-normal font-normal"} dangerouslySetInnerHTML={htmlContent} />
+                            <div className={"text-normal font-normal"} dangerouslySetInnerHTML={news.markup} />
                             <Link to={`/news/${id}`}>
                                 <div className="absolute bottom-0 ">
                                     <Button className='bg-ui-kit text-dark rounded-full'>

@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 
 const GeneralNews = observer(({ news }) => {
 
-    let htmlContent = NewsStore.markup(news.content)
+    let htmlContent = news.markup
     htmlContent.__html = htmlContent.__html.slice(0, 1000) + '...'
 
     return (

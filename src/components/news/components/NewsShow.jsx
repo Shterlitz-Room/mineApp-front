@@ -3,11 +3,10 @@ import NewsStore from "../store/NewsStore";
 import NewsItem from "./NewsItem";
 import GeneralNews from "./GeneralNews";
 import { Pagination } from "../../Pagination/components/Pagination";
+import NewsItemStore from "../store/NewsItemStore";
 
 const NewsShow = observer(() => {
 
-    let maxPagination = 3;
-    let count = 0;
     return (
         <>
             <div className="py-5 px-10">
@@ -22,10 +21,10 @@ const NewsShow = observer(() => {
                 </h2>
 
                 <Pagination
-                    data={NewsStore.testNews}
+                    data={NewsStore.news}
                     RenderComponent={NewsItem}
-                    pageLimit={5}
-                    dataLimit={3}
+                    pageLimit={NewsStore.pageLimit}
+                    dataLimit={NewsStore.dataLimit}
                 />
             </div>
         </>
