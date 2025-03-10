@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
-import { IconButton } from "@material-tailwind/react";
-import { ArrowRightIcon, ArrowLeftIcon } from "@heroicons/react/24/outline";
 import PaginationStore from "../stores/PaginationStore";
 import { PaginationUIControl } from "./PaginationUIControl";
+import { runInAction } from "mobx";
 
 export const Pagination = observer(({ data, RenderComponent, pageLimit, dataLimit }) => {
   // Сохраняем экземпляр PaginationStore в состоянии
@@ -11,8 +10,10 @@ export const Pagination = observer(({ data, RenderComponent, pageLimit, dataLimi
 
   // Обновляем данные в хранилище, если они изменились
   useEffect(() => {
-    paginationStore.data = data;
-    paginationStore.pages = Math.ceil(data.length / dataLimit);
+    runInAction(()=>{
+      paginationStore.data = data;
+      paginationStore.updatePages()
+    })
   }, [data, dataLimit, paginationStore]);
 
   return (

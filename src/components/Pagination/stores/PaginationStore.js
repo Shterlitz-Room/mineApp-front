@@ -12,6 +12,10 @@ export default class PaginationStore {
     setCurrentPage(newCurrentPage) {
         this.currentPage = newCurrentPage;
     }
+
+    updatePages() {
+        this.pages = Math.ceil(this.data.length / this.dataLimit);
+      }
     
     goToNextPage() {
         this.setCurrentPage(Math.min(this.currentPage + 1, this.pages));
@@ -47,6 +51,6 @@ export default class PaginationStore {
                 this[prop] = item[prop];
         });
 
-        this.pages = Math.ceil(this.data.length / this.dataLimit);
+        this.updatePages();
     }
 }
