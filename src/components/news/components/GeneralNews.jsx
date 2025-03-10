@@ -1,12 +1,11 @@
 import { observer } from "mobx-react-lite";
-import NewsStore from "../store/NewsStore";
 import { Button } from "@material-tailwind/react";
 import { Link } from "react-router-dom";
 
 const GeneralNews = observer(({ news }) => {
 
     let htmlContent = news.markup
-    htmlContent.__html = htmlContent.__html.slice(0, 1000) + '...'
+    htmlContent.__html = news.sliceContent
 
     return (
         <>

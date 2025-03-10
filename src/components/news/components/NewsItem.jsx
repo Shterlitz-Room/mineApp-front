@@ -1,10 +1,12 @@
 import { observer } from "mobx-react-lite";
-import NewsStore from "../store/NewsStore";
 import { Button } from "@material-tailwind/react";
 import { Link } from "react-router-dom";
 
 const NewsItem = observer(({ news, id }) => {
 
+    let htmlContent = news.markup
+    htmlContent.__html = news.sliceContent
+   
     return (
         <>
             <div className="bg-primary rounded-lg">
@@ -15,7 +17,7 @@ const NewsItem = observer(({ news, id }) => {
                     </div>
                     <div className="flex justify-between pt-3">
                         <div className="relative">
-                            <div className={"text-normal font-normal"} dangerouslySetInnerHTML={news.markup} />
+                            <div className={"text-normal font-normal"} dangerouslySetInnerHTML={htmlContent} />
                             <Link to={`/news/${id}`}>
                                 <div className="absolute bottom-0 ">
                                     <Button className='bg-ui-kit text-dark rounded-full'>

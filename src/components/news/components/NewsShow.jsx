@@ -3,7 +3,6 @@ import NewsStore from "../store/NewsStore";
 import NewsItem from "./NewsItem";
 import GeneralNews from "./GeneralNews";
 import { Pagination } from "../../Pagination/components/Pagination";
-import NewsItemStore from "../store/NewsItemStore";
 
 const NewsShow = observer(() => {
 
