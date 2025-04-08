@@ -23,9 +23,9 @@ export const Pagination = observer(({ data, RenderComponent, pageLimit, dataLimi
 
       <div className="flex flex-col gap-4 mb-4">
         {
-          paginationStore.getPaginatedData().map((news, idx) => {
+          paginationStore.getPaginatedData().map((data, idx) => {
             return (
-              <RenderComponent news={news} id={idx} key={idx} />
+              <RenderComponent news={data} id={data.id} key={idx} />
             )
           }
           )
