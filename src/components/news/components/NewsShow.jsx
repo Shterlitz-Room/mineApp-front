@@ -17,7 +17,7 @@ const NewsShow = observer(() => {
                     Последняя новость
                 </h2>
 
-                <NewsItem news={NewsStore.generalNews} styles={generalStyles} />
+                <NewsItem news={NewsStore.generalNews} id={NewsStore.generalNews.id} styles={generalStyles} />
 
                 <h2 className="text-3xl font-bold underline text-red-700 text-center p-5">
                     Архив

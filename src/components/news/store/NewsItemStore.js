@@ -5,6 +5,7 @@ import { dayjsRuDefaultDateTimeFormat } from "../../../Utils";
 
 export default class NewsItemStore {
 
+    id = 0
     title = ''
     content = {}
     created_at = ''

@@ -16,9 +16,8 @@ function App() {
       <SuspenseWrapper>
           <Header styles={defaulStyles}/>
           <Routes>
-              <Route path={"/"} element={<HomePage/>}>
-                  <Route path={"object"} element={null}/>
-              </Route>
+              <Route path={"/"} element={<HomePage/>} />
+                 
               <Route path={"/news"}>
                   <Route path={":newsCode"} element={<NewsPage/>}/>
               </Route>
