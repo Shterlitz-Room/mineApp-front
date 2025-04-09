@@ -2,6 +2,8 @@ import { observer } from "mobx-react-lite";
 import NewsStore from "../store/NewsStore";
 import NewsItem from "./NewsItem";
 import { Pagination } from "../../Pagination/components/Pagination";
+import Skeleton from "react-loading-skeleton";
+import SkeletonCondition from "../../SkeletonCondition/components/SkeletonCondition";
 
 const NewsShow = observer(() => {
 
@@ -17,18 +19,30 @@ const NewsShow = observer(() => {
                     Последняя новость
                 </h2>
 
-                <NewsItem news={NewsStore.generalNews} id={NewsStore.generalNews.id} styles={generalStyles} />
+                <SkeletonCondition condition={!NewsStore.news || NewsStore.isLoading}
+                    skeleton={<Skeleton height={200} containerClassName={"w-full"} />}>
+                    {() => (
+                        <NewsItem news={NewsStore.news[NewsStore.news.length - 1]} styles={generalStyles} />
+                    )}
+                </SkeletonCondition>
 
                 <h2 className="text-3xl font-bold underline text-red-700 text-center p-5">
                     Архив
                 </h2>
 
-                <Pagination
-                    data={NewsStore.news}
-                    RenderComponent={NewsItem}
-                    pageLimit={NewsStore.pageLimit}
-                    dataLimit={NewsStore.dataLimit}
-                />
+                <SkeletonCondition condition={!NewsStore.news || NewsStore.isLoading}
+                    skeleton={<Skeleton count={NewsStore.dataLimit} height={100} containerClassName={"w-full flex flex-col gap-1 mb-1"} />}>
+                    {() => (
+                        <Pagination
+                            data={NewsStore.news.slice(0, NewsStore.news.length - 1).reverse()}
+                            RenderComponent={NewsItem}
+                            pageLimit={NewsStore.pageLimit}
+                            dataLimit={NewsStore.dataLimit}
+                        />
+                    )}
+                </SkeletonCondition>
+
+
             </div>
         </>
     )

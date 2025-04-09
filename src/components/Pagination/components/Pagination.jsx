@@ -5,10 +5,8 @@ import { PaginationUIControl } from "./PaginationUIControl";
 import { runInAction } from "mobx";
 
 export const Pagination = observer(({ data, RenderComponent, pageLimit, dataLimit }) => {
-  // Сохраняем экземпляр PaginationStore в состоянии
   const [paginationStore] = useState(() => new PaginationStore({ data, pageLimit, dataLimit }));
 
-  // Обновляем данные в хранилище, если они изменились
   useEffect(() => {
     runInAction(() => {
       paginationStore.data = data;
