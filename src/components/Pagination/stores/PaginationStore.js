@@ -33,7 +33,7 @@ export default class PaginationStore {
     getPaginatedData() {
         const startIndex = (this.currentPage - 1) * this.dataLimit;
         const endIndex = startIndex + this.dataLimit;
-        return this.data.slice(startIndex, endIndex).reverse();
+        return this.data.slice(startIndex, endIndex);
     }
 
     getPaginationGroup() {

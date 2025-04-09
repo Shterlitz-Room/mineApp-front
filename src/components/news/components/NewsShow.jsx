@@ -34,7 +34,7 @@ const NewsShow = observer(() => {
                     skeleton={<Skeleton count={NewsStore.dataLimit} height={100} containerClassName={"w-full flex flex-col gap-1 mb-1"} />}>
                     {() => (
                         <Pagination
-                            data={NewsStore.news.slice(0, NewsStore.news.length - 1)}
+                            data={NewsStore.news.slice(0, NewsStore.news.length - 1).reverse()}
                             RenderComponent={NewsItem}
                             pageLimit={NewsStore.pageLimit}
                             dataLimit={NewsStore.dataLimit}
