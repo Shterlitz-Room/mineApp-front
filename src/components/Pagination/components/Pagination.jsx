@@ -3,8 +3,6 @@ import { observer } from "mobx-react-lite";
 import PaginationStore from "../stores/PaginationStore";
 import { PaginationUIControl } from "./PaginationUIControl";
 import { runInAction } from "mobx";
-import Skeleton from "react-loading-skeleton";
-import SkeletonCondition from "../../SkeletonCondition/components/SkeletonCondition";
 
 export const Pagination = observer(({ data, RenderComponent, pageLimit, dataLimit }) => {
   const [paginationStore] = useState(() => new PaginationStore({ data, pageLimit, dataLimit }));
@@ -25,12 +23,7 @@ export const Pagination = observer(({ data, RenderComponent, pageLimit, dataLimi
         {
           paginationStore.getPaginatedData().map((data, idx) => {
             return (
-              <SkeletonCondition condition={!data}
-                                       skeleton={<Skeleton height={200} containerClassName={"w-full"}/>}>
-                    {() => (
-                        <RenderComponent news={data} id={data.id} key={idx} />
-                    )}
-                </SkeletonCondition>
+              <RenderComponent news={data} id={data.id} key={idx} />
             )
           }
           )

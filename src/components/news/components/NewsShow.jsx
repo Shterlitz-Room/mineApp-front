@@ -11,7 +11,7 @@ const NewsShow = observer(() => {
         title: "text-2xl font-bold",
         datetime: "text-md font-bold",
     }
-    
+
     return (
         <>
             <div className="py-5 px-10">
@@ -19,10 +19,10 @@ const NewsShow = observer(() => {
                     Последняя новость
                 </h2>
 
-                <SkeletonCondition condition={!NewsStore.generalNews || NewsStore.isLoading}
-                                       skeleton={<Skeleton height={200} containerClassName={"w-full"}/>}>
+                <SkeletonCondition condition={!NewsStore.news || NewsStore.isLoading}
+                    skeleton={<Skeleton height={200} containerClassName={"w-full"} />}>
                     {() => (
-                        <NewsItem news={NewsStore.generalNews} id={NewsStore.generalNews.id} styles={generalStyles} />
+                        <NewsItem news={NewsStore.news[NewsStore.news.length - 1]} styles={generalStyles} />
                     )}
                 </SkeletonCondition>
 
@@ -30,12 +30,19 @@ const NewsShow = observer(() => {
                     Архив
                 </h2>
 
-                <Pagination
-                    data={NewsStore.news}
-                    RenderComponent={NewsItem}
-                    pageLimit={NewsStore.pageLimit}
-                    dataLimit={NewsStore.dataLimit}
-                />
+                <SkeletonCondition condition={!NewsStore.news || NewsStore.isLoading}
+                    skeleton={<Skeleton count={NewsStore.dataLimit} height={100} containerClassName={"w-full flex flex-col gap-1 mb-1"} />}>
+                    {() => (
+                        <Pagination
+                            data={NewsStore.news.slice(0, NewsStore.news.length - 1)}
+                            RenderComponent={NewsItem}
+                            pageLimit={NewsStore.pageLimit}
+                            dataLimit={NewsStore.dataLimit}
+                        />
+                    )}
+                </SkeletonCondition>
+
+
             </div>
         </>
     )

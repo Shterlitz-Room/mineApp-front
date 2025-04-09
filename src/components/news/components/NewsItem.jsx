@@ -3,7 +3,7 @@ import { Button } from "@material-tailwind/react";
 import { Link } from "react-router-dom";
 import cc from "classcat";
 
-const NewsItem = observer(({ news, id, styles }) => {
+const NewsItem = observer(({ news, styles }) => {
 
     let htmlContent = news.markup
     htmlContent.__html = news.sliceContent
@@ -19,7 +19,7 @@ const NewsItem = observer(({ news, id, styles }) => {
                     <div className="flex justify-between pt-3">
                         <div className="relative">
                             <div className={"text-normal font-normal"} dangerouslySetInnerHTML={htmlContent} />
-                            <Link to={`/news/${id}`}>
+                            <Link to={`/news/${news.id}`}>
                                 <div className={cc({ "absolute bottom-0 ": !styles })}>
                                     <Button className='bg-ui-kit text-dark rounded-full mt-4'>
                                         More
