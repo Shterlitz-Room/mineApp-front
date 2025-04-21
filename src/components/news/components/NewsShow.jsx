@@ -14,8 +14,8 @@ const NewsShow = observer(() => {
 
     return (
         <>
-            <div className="py-5 px-10">
-                <h2 className="text-3xl font-bold underline text-red-700 text-center p-5">
+            {/* <div className="py-5 px-10"> */}
+                <h2 className="text-2xl font-bold text-center p-5 bg-primary rounded-lg my-4">
                     Последняя новость
                 </h2>
 
@@ -26,7 +26,7 @@ const NewsShow = observer(() => {
                     )}
                 </SkeletonCondition>
 
-                <h2 className="text-3xl font-bold underline text-red-700 text-center p-5">
+                <h2 className="text-2xl font-bold text-center p-5 bg-primary rounded-lg my-4">
                     Архив
                 </h2>
 
@@ -43,7 +43,7 @@ const NewsShow = observer(() => {
                 </SkeletonCondition>
 
 
-            </div>
+            {/* </div> */}
         </>
     )
 })
