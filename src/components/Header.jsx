@@ -1,4 +1,4 @@
-import { ReactComponent as HeaderLogo } from './../../../assets/icons/HeaderLogo.svg';
+import { ReactComponent as HeaderLogo } from './../assets/icons/HeaderLogo.svg';
 import { GiSwordsEmblem } from "react-icons/gi";
 import { IoMap } from "react-icons/io5";
 import { IoStatsChartSharp } from "react-icons/io5";
@@ -6,13 +6,9 @@ import { FaCircleUser } from "react-icons/fa6";
 import {
     Button,
     IconButton,
-    List,
-    ListItem,
-    ListItemPrefix,
 } from "@material-tailwind/react";
 import { LuMenu } from "react-icons/lu";
 import { CgClose } from "react-icons/cg";
-import { observer } from "mobx-react-lite";
 import { useState } from "react";
 import cc from "classcat";
 import { Link } from "react-router-dom";
