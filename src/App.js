@@ -5,10 +5,12 @@ import HomePage from './pages/HomePage';
 import NewsPage from './pages/NewsPage';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import cc from 'classcat';
 
 function App() {
 
-  const defaulStyles = "px-8"
+
+  const defaulStyles = "m-0 xl:mx-5"
 
 
   return (
@@ -16,7 +18,7 @@ function App() {
       <SuspenseWrapper>
         <div className='min-h-dvh flex flex-col'>
           <Header styles={defaulStyles} />
-          <div className='flex-1'>
+          <div className={cc('flex-1 py-5 px-10')}>
             <Routes>
               <Route path={"/"} element={<HomePage />} />
 

@@ -1,22 +1,119 @@
 import { ReactComponent as HeaderLogo } from './../assets/icons/HeaderLogo.svg';
+import { GiSwordsEmblem } from "react-icons/gi";
+import { IoMap } from "react-icons/io5";
+import { IoStatsChartSharp } from "react-icons/io5";
+import { FaCircleUser } from "react-icons/fa6";
 import {
     Button,
+    IconButton,
 } from "@material-tailwind/react";
-import cc from 'classcat';
+import { LuMenu } from "react-icons/lu";
+import { CgClose } from "react-icons/cg";
+import { useState } from "react";
+import cc from "classcat";
+import { Link } from "react-router-dom";
 
 const Header = ({ styles }) => {
+
+    const buttons = [
+        {
+            link: '/clans',
+            icon: GiSwordsEmblem,
+            name: "Кланы",
+        },
+        {
+            link: '/map',
+            icon: IoMap,
+            name: "Карта",
+        },
+        {
+            link: '/stats',
+            icon: IoStatsChartSharp,
+            name: "Статистика",
+        }
+    ]
+
+    const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+    
+    const openDrawer = () => setIsDrawerOpen(true);
+    const closeDrawer = () => setIsDrawerOpen(false);
+    const changeDrawer = () => setIsDrawerOpen(!isDrawerOpen)
+
     return (
-        <div className={cc([styles, "w-full bg-vertex flex items-center justify-between"])}>
-            <a href="/">
-                <HeaderLogo className="w-16" />
-            </a>
-            <div className="flex justify-beetwen gap-20">
-                <div className="flex gap-4">
-                    <Button className='bg-ui-kit text-dark rounded-full'>Clans</Button>
-                    <Button className='bg-ui-kit text-dark rounded-full'>Stats</Button>
-                    <Button className='bg-ui-kit text-dark rounded-full'>Map</Button>
+        // TODO: Совместить в один блок, а не в два разных
+        <div className={cc([styles, " bg-vertex  md:rounded-b-lg"])}>
+
+            {/* Desctop */}
+            <div className="hidden md:flex w-full px-5 items-center justify-between">
+                <Link to={"/"}>
+                    <HeaderLogo className="w-16" />
+                </Link>
+                <div className="flex justify-beetwen gap-20 items-center">
+                    <div className="flex gap-4">
+                        {
+                            buttons.map((btn, idx) => {
+                                const Icon = btn.icon
+                                return (
+                                    <Link to={btn.link} key={idx}>
+                                        <Button className='bg-ui-kit text-dark rounded-full flex items-center gap-2.5'>
+                                            {btn.name}
+                                            <Icon className='scale-150' />
+                                        </Button>
+                                    </Link>
+                                )
+                            })
+                        }
+                    </div>
+
+                    <Link to={"/profile"}>
+                        <FaCircleUser className='fill-ui-kit w-12 h-12' />
+                    </Link>
                 </div>
-                <Button className='bg-ui-kit text-dark rounded-full'>Log In</Button>
+            </div>
+
+            {/* Mobile */}
+            <div className="md:hidden w-full px-5 ">
+                <div className="flex items-center justify-between">
+                    <Link to={"/"}>
+                        <HeaderLogo className="w-16"/>
+                    </Link>
+
+                    <IconButton variant="text" size="lg" onClick={changeDrawer}>
+                        {isDrawerOpen ? (
+                            <CgClose className="h-8 w-8 stroke-2" />
+                        ) : (
+                            <LuMenu className="h-8 w-8 stroke-2" />
+                        )}
+                    </IconButton>
+                </div>
+
+                <div className={cc(["flex flex-col gap-2 border-b-2 border-gray px-4 py-3", {
+                    "hidden": !isDrawerOpen
+                }])}>
+                       
+                    {
+                        buttons.map((btn, idx) => {
+                            const Icon = btn.icon
+
+                            return(
+                                <Link to={btn.link} key={idx}>
+                                    <Button className='w-full bg-ui-kit text-dark rounded-full flex items-center justify-center  gap-2.5'>
+                                        {btn.name}
+                                        <Icon className='scale-150' />
+                                    </Button>
+                                </Link>
+                            )
+                        })
+                    }        
+                    
+                </div>
+                <div className={cc(["px-4 py-3", {
+                    "hidden": !isDrawerOpen
+                }])}>
+                    <Link to={"/profile"}>
+                        <FaCircleUser className='fill-ui-kit w-12 h-12' />
+                    </Link>
+                </div>
             </div>
         </div>
     )
