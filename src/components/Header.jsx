@@ -40,6 +40,7 @@ const Header = ({ styles }) => {
     const changeDrawer = () => setIsDrawerOpen(!isDrawerOpen)
 
     return (
+        // TODO: Совместить в один блок, а не в два разных
         <div className={cc([styles, " bg-vertex  md:rounded-b-lg"])}>
 
             {/* Desctop */}

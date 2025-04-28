@@ -38,6 +38,7 @@ const socials = [
 
 const Footer = ({ styles }) => {
     return (
+        // TODO: Совместить в один блок, а не в два разных
         <div className={cc([styles, " bg-vertex md:rounded-t-lg"])}>
             {/* Desctop */}
             <div className="hidden md:flex w-full px-5 justify-between py-10 ">
