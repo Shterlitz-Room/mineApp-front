@@ -22,7 +22,7 @@ const plugins = {
 const fields = [
     {
         name: "email",
-        label: "Email",
+        label: "example@example.com",
         rules: "required|email|string|between:5,25",
       },
       {
@@ -55,7 +55,7 @@ const hooks = {
 
                 localStorage.setItem("token", data)
                 localStorage.setItem("role", DialogFormStore.currentRole)
-                // window.location.replace("/profile")
+                window.location.replace("/profile")
             })
             .catch((data) => {
                 DialogFormStore.isLoading = false

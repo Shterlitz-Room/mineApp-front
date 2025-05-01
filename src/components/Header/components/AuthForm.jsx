@@ -69,9 +69,6 @@ const AuthForm = observer(({ }) => {
                             </Typography>
                         )}
 
-                        <div className="-ml-2.5 -mt-3">
-                            <Checkbox label="Запомнить меня" />
-                        </div>
                     </CardBody>
                     <CardFooter className="pt-0">
                         <Button

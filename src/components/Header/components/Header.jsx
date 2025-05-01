@@ -3,6 +3,7 @@ import { GiSwordsEmblem } from "react-icons/gi";
 import { IoMap } from "react-icons/io5";
 import { IoStatsChartSharp } from "react-icons/io5";
 import { FaCircleUser } from "react-icons/fa6";
+import { IoMdExit } from "react-icons/io";
 import {
     Button,
     IconButton,
@@ -39,13 +40,6 @@ const Header = observer(({ styles }) => {
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
     const changeDrawer = () => setIsDrawerOpen(!isDrawerOpen)
-    
-
-    
-
-    // const [open, setOpen] = useState(false);
-
-    // const handleOpen = () => setOpen(!open);
 
     return (
         // TODO: Совместить в один блок, а не в два разных
@@ -73,8 +67,16 @@ const Header = observer(({ styles }) => {
                         }
                     </div>
 
-                    <FaCircleUser onClick={() => DialogFormStore.toggleModal()}  className='fill-ui-kit w-12 h-12 cursor-pointer' />
-     
+                    {
+                        !DialogFormStore.isAuth ?
+                            <FaCircleUser onClick={() => DialogFormStore.toggleModal()} className='fill-ui-kit w-12 h-12 cursor-pointer' />
+                            :
+                            <Button className='bg-ui-kit text-dark normal-case rounded-full flex items-center gap-2.5'>
+                                Выйти
+                                <IoMdExit onClick={() => DialogFormStore.logout()} className='scale-150 cursor-pointer' />
+                            </Button>
+                    }
+
                 </div>
             </div>
 
@@ -117,9 +119,17 @@ const Header = observer(({ styles }) => {
                 <div className={cc(["px-4 py-3", {
                     "hidden": !isDrawerOpen
                 }])}>
-                    
-                    <FaCircleUser onClick={() => DialogFormStore.toggleModal()} className='fill-ui-kit w-12 h-12' />
-                    
+
+                    {
+                        !DialogFormStore.isAuth ?
+                            <FaCircleUser onClick={() => DialogFormStore.toggleModal()} className='fill-ui-kit w-12 h-12 cursor-pointer' />
+                            :
+                            <Button className='bg-ui-kit text-dark normal-case rounded-full flex items-center gap-2.5'>
+                                Выйти
+                                <IoMdExit onClick={() => DialogFormStore.logout()} className='scale-150 cursor-pointer' />
+                            </Button>
+                    }
+
                 </div>
             </div>
 
