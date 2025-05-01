@@ -1,4 +1,4 @@
-import { ReactComponent as HeaderLogo } from './../assets/icons/HeaderLogo.svg';
+import { ReactComponent as HeaderLogo } from './../../../assets/icons/HeaderLogo.svg';
 import { GiSwordsEmblem } from "react-icons/gi";
 import { IoMap } from "react-icons/io5";
 import { IoStatsChartSharp } from "react-icons/io5";
@@ -12,8 +12,11 @@ import { CgClose } from "react-icons/cg";
 import { useState } from "react";
 import cc from "classcat";
 import { Link } from "react-router-dom";
+import AuthForm from './AuthForm';
+import DialogFormStore from '../store/DialogFormStore';
+import { observer } from 'mobx-react-lite';
 
-const Header = ({ styles }) => {
+const Header = observer(({ styles }) => {
 
     const buttons = [
         {
@@ -34,10 +37,15 @@ const Header = ({ styles }) => {
     ]
 
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-    
-    const openDrawer = () => setIsDrawerOpen(true);
-    const closeDrawer = () => setIsDrawerOpen(false);
+
     const changeDrawer = () => setIsDrawerOpen(!isDrawerOpen)
+    
+
+    
+
+    // const [open, setOpen] = useState(false);
+
+    // const handleOpen = () => setOpen(!open);
 
     return (
         // TODO: Совместить в один блок, а не в два разных
@@ -65,9 +73,8 @@ const Header = ({ styles }) => {
                         }
                     </div>
 
-                    <Link to={"/profile"}>
-                        <FaCircleUser className='fill-ui-kit w-12 h-12' />
-                    </Link>
+                    <FaCircleUser onClick={() => DialogFormStore.toggleModal()}  className='fill-ui-kit w-12 h-12 cursor-pointer' />
+     
                 </div>
             </div>
 
@@ -75,7 +82,7 @@ const Header = ({ styles }) => {
             <div className="md:hidden w-full px-5 ">
                 <div className="flex items-center justify-between">
                     <Link to={"/"}>
-                        <HeaderLogo className="w-16"/>
+                        <HeaderLogo className="w-16" />
                     </Link>
 
                     <IconButton variant="text" size="lg" onClick={changeDrawer}>
@@ -90,12 +97,12 @@ const Header = ({ styles }) => {
                 <div className={cc(["flex flex-col gap-2 border-b-2 border-gray px-4 py-3", {
                     "hidden": !isDrawerOpen
                 }])}>
-                       
+
                     {
                         buttons.map((btn, idx) => {
                             const Icon = btn.icon
 
-                            return(
+                            return (
                                 <Link to={btn.link} key={idx}>
                                     <Button className='w-full bg-ui-kit text-dark rounded-full flex items-center justify-center  gap-2.5'>
                                         {btn.name}
@@ -104,19 +111,21 @@ const Header = ({ styles }) => {
                                 </Link>
                             )
                         })
-                    }        
-                    
+                    }
+
                 </div>
                 <div className={cc(["px-4 py-3", {
                     "hidden": !isDrawerOpen
                 }])}>
-                    <Link to={"/profile"}>
-                        <FaCircleUser className='fill-ui-kit w-12 h-12' />
-                    </Link>
+                    
+                    <FaCircleUser onClick={() => DialogFormStore.toggleModal()} className='fill-ui-kit w-12 h-12' />
+                    
                 </div>
             </div>
+
+            <AuthForm />
         </div>
     )
-}
+})
 
 export default Header
