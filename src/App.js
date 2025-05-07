@@ -3,7 +3,7 @@ import { Navigate, redirect, Route, Routes, useNavigate } from "react-router-dom
 import SuspenseWrapper from "./components/SuspenseWrapper/SuspenseWrapper";
 import HomePage from './pages/HomePage';
 import NewsPage from './pages/NewsPage';
-import Header from './components/Header';
+import Header from './components/Header/components/Header';
 import Footer from './components/Footer';
 import cc from 'classcat';
 
