@@ -9,17 +9,33 @@ class DialogFormStore {
     }
     currentRole = this.roles.USER
     modalIsOpen = false
+    isRegister = false
     token = localStorage.getItem("token")
     isLoading = false
     isAuth = !!this.token
+    formContent = [
+        {
+            action: "Войти",
+            subHeader: "Введите свою почту и пароль",
+            question: "Нет аккаунта?",
+            subAction: "Зарегестрироваться"
+        },
+        {
+            action: "Зарегестрироваться",
+            subHeader: "Введите логин, почту и пароль",
+            question: "Уже есть аккаунт?",
+            subAction: "Войти"
+        }
+    ]
+
+    currentFormContent() {
+
+        return !this.isRegister ? this.formContent[0] : this.formContent[1];
+    }
 
     toggleModal() {
         this.modalIsOpen = !this.modalIsOpen
     }
-
-    // openHandler(){
-    //     this.isOpen = !this.isOpen
-    // }
 
     login(sendData) {
         this.isLoading = true
@@ -27,35 +43,46 @@ class DialogFormStore {
         return axios.post(process.env.REACT_APP_LOGIN, sendData)
     }
 
-    logout(){
+    register(sendData) {
+        this.isLoading = true
+
+        return axios.post(process.env.REACT_APP_REGISTER, sendData)
+    }
+
+    logout() {
+        this.isLoading = true
+        const localToken = this.token
         this.currentRole = this.roles.USER
         this.token = null
         this.isAuth = false
 
         localStorage.removeItem("token")
         localStorage.setItem("role", this.currentRole)
-        window.location.replace("/")
-    }
-
-    checkToken() {
-        if (!this.token) return
-
-        axios.get(process.env.REACT_APP_AUTH, {
-            headers: {Authorization: `Bearer ${this.token}`}
-        }).then((data) => {
-            this.isAuth = true
-            // console.log(data)
-        }).catch((data) => {
-            this.isAuth = false
-            this.logout()
-        })
+        if (localToken) {
+            axios.post(
+                process.env.REACT_APP_LOGOUT,
+                {},
+                {
+                    headers: {
+                        Authorization: `Bearer ${localToken}`
+                    }
+                }
+            ).then(({ data }) => {
+                this.isLoading = false
+                console.log(data);
+            })
+                .catch((error) => {
+                    console.error(error);
+                });
+        }
+        window.location.replace("/");
     }
 
     get isAdmin() {
         return this.isAuth && this.currentRole === this.roles.ADMIN
     }
 
-    constructor(){
+    constructor() {
         makeAutoObservable(this)
 
         const roleFromStorage = localStorage.getItem("role")

@@ -71,9 +71,9 @@ const Header = observer(({ styles }) => {
                         !DialogFormStore.isAuth ?
                             <FaCircleUser onClick={() => DialogFormStore.toggleModal()} className='fill-ui-kit w-12 h-12 cursor-pointer' />
                             :
-                            <Button className='bg-ui-kit text-dark normal-case rounded-full flex items-center gap-2.5'>
+                            <Button onClick={() => DialogFormStore.logout()}  className='bg-ui-kit text-dark normal-case rounded-full flex items-center gap-2.5'>
                                 Выйти
-                                <IoMdExit onClick={() => DialogFormStore.logout()} className='scale-150 cursor-pointer' />
+                                <IoMdExit className='scale-150 cursor-pointer' />
                             </Button>
                     }
 

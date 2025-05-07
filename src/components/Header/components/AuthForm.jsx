@@ -27,7 +27,9 @@ const AuthForm = observer(({ }) => {
                 <div className="">
                     <CardBody className="flex flex-col gap-4">
                         <Typography variant="h4" color="blue-gray">
-                            Войти
+                            {
+                                DialogFormStore.currentFormContent().action
+                            }
                         </Typography>
 
                         <Typography
@@ -35,8 +37,30 @@ const AuthForm = observer(({ }) => {
                             variant="paragraph"
                             color="gray"
                         >
-                            Введите свой логин и пароль
+                            {
+                                DialogFormStore.currentFormContent().subHeader
+                            }
                         </Typography>
+
+                        {/* Login */}
+                        {
+                            DialogFormStore.isRegister &&
+                            <>
+                                <Typography className="-mb-2" variant="h6">
+                                    Логин
+                                </Typography>
+                                <Input
+                                    {...adminForm.$('username').bind()}
+                                    size="lg"
+                                    error={!!adminForm.$('username').error}
+                                />
+                                {adminForm.$('username').error && (
+                                    <Typography color="red" variant="small">
+                                        {adminForm.$('username').error}
+                                    </Typography>
+                                )}
+                            </>
+                        }
 
                         {/* Email */}
                         <Typography className="-mb-2" variant="h6">
@@ -69,6 +93,26 @@ const AuthForm = observer(({ }) => {
                             </Typography>
                         )}
 
+                         {/* Password Confirma */}
+                        {
+                            DialogFormStore.isRegister &&
+                            <>
+                                <Typography className="-mb-2" variant="h6">
+                                    Подтвердите пароль
+                                </Typography>
+                                <Input
+                                    {...adminForm.$('password_confirmation').bind()}
+                                    size="lg"
+                                    error={!!adminForm.$('password_confirmation').error}
+                                />
+                                {adminForm.$('password_confirmation').error && (
+                                    <Typography color="red" variant="small">
+                                        {adminForm.$('password_confirmation').error}
+                                    </Typography>
+                                )}
+                            </>
+                        }
+
                     </CardBody>
                     <CardFooter className="pt-0">
                         <Button
@@ -78,19 +122,25 @@ const AuthForm = observer(({ }) => {
                             onClick={action(adminForm.onSubmit)}
                             fullWidth
                         >
-                            Войти
+                            {
+                                DialogFormStore.currentFormContent().action
+                            }
                         </Button>
                         <Typography variant="small" className="mt-4 flex justify-center">
-                            Нет аккаунта?
+                            {
+                                DialogFormStore.currentFormContent().question
+                            }
                             <Typography
                                 as="a"
                                 href="#signup"
                                 variant="small"
                                 color="blue-gray"
                                 className="ml-1 font-bold"
-                                onClick={() => DialogFormStore.toggleModal()}
+                                onClick={() => DialogFormStore.isRegister = !DialogFormStore.isRegister}
                             >
-                                Зарегестрироваться
+                                {
+                                    DialogFormStore.currentFormContent().subAction
+                                }
                             </Typography>
                         </Typography>
                     </CardFooter>
