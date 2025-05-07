@@ -9,7 +9,6 @@ const plugins = {
   dvr: {
     package: validatorjs,
     extend: ({ validator }) => {
-      // Можно добавить кастомные правила валидации
       validator.register(
         'strong_password',
         (value) => value.match(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/),
@@ -47,8 +46,6 @@ const fields = [
 
 const hooks = {
   onSuccess(form) {
-    console.log(form.values());
-    
     toast.promise(!DialogFormStore.isRegister ?
       DialogFormStore.login(form.values()) :
       DialogFormStore.register(form.values()), {
@@ -61,24 +58,22 @@ const hooks = {
       })
     })
       .then(({ data }) => {
-        console.log(data);
-
         DialogFormStore.isLoading = false
         DialogFormStore.currentRole = data.role
-        DialogFormStore.token = data.token
+        DialogFormStore.token = data.remember_token
         DialogFormStore.isAuth = true
 
         localStorage.setItem("token", DialogFormStore.token)
         localStorage.setItem("role", DialogFormStore.currentRole)
         window.location.replace("/profile")
       })
-      .catch((data) => {
+      .catch((error) => {
         DialogFormStore.isLoading = false
+        console.error(error);
       })
   },
 };
 
-// eslint-disable-next-line import/no-anonymous-default-export
 export default new MobxReactForm(
   { fields },
   {
