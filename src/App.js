@@ -6,6 +6,8 @@ import NewsPage from './pages/NewsPage';
 import Header from './components/Header/components/Header';
 import Footer from './components/Footer';
 import cc from 'classcat';
+import ProfilePage from './pages/ProfilePage';
+import { ProtectedRoute } from './pages/ProtectedRoute';
 
 function App() {
 
@@ -25,13 +27,18 @@ function App() {
               <Route path={"/news"}>
                 <Route path={":newsCode"} element={<NewsPage />} />
               </Route>
-              {/* <Route path={"/object"}>
-                    <Route path={":objectType/:objectId"} element={
-                        <ProtectedRoute>
-                            <RealObjectPage/>
-                        </ProtectedRoute>
-                    }/>
-                </Route> */}
+
+              {/* 
+              TODO:
+              Убрать id из URL запроса
+               */}
+              <Route path={"/profile"}>
+                <Route path={":userId"} element={
+                  <ProtectedRoute>
+                    <ProfilePage />
+                  </ProtectedRoute>
+                } />
+              </Route>
             </Routes>
 
           </div>

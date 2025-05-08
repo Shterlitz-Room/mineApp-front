@@ -1,7 +1,7 @@
 import { makeAutoObservable } from "mobx"
 import axios from "axios"
 
-class DialogFormStore {
+class UserPanelStore {
 
     roles = {
         USER: "user",
@@ -27,6 +27,8 @@ class DialogFormStore {
             subAction: "Войти"
         }
     ]
+
+    user = null
 
     currentFormContent() {
 
@@ -82,6 +84,32 @@ class DialogFormStore {
         return this.isAuth && this.currentRole === this.roles.ADMIN
     }
 
+    isCurrentUser(userId){       
+        return this.user?.id === userId;
+    }
+
+    initializeAuth() {
+        
+        if (this.token) {
+            this.isLoading = true
+            axios.post(
+                process.env.REACT_APP_TOKEN_AUTH,
+                {},
+                {
+                    headers: {
+                        Authorization: `Bearer ${this.token}`
+                    }
+                }
+            ).then(({ data }) => {
+                this.isLoading = false
+                this.user = data                
+            }).catch((error) => {
+                    console.error(error);
+                });
+                       
+        }
+    }
+
     constructor() {
         makeAutoObservable(this)
 
@@ -92,7 +120,10 @@ class DialogFormStore {
         } else {
             localStorage.setItem("role", this.currentRole)
         }
+
+        if(!this.user)
+            this.initializeAuth();
     }
 }
 
-export default new DialogFormStore();
+export default new UserPanelStore();
