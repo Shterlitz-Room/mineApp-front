@@ -2,6 +2,13 @@ import { observer } from "mobx-react-lite";
 import UserImage from "./UserImage";
 import { FaGear } from "react-icons/fa6";
 import { Link } from "react-router-dom";
+import {
+    Card,
+    CardHeader,
+    CardBody,
+    Typography,
+    IconButton,
+} from "@material-tailwind/react";
 
 
 const UserInfo = observer(({ user }) => {
@@ -15,33 +22,37 @@ const UserInfo = observer(({ user }) => {
     }
 
     return (
-        <div className="bg-primary rounded-lg p-5 flex gap-6">
-            {/* TODO: загрузка картинок с бэка */}
-
-            <UserImage user={user} />
-            <div className="bg-ui-kit rounded-lg flex-1 mt-7 p-6 flex justify-between">
-                <div className="flex flex-col gap-5 w-full max-w-48">
+        <Card className="bg-primary flex-row p-5">
+            <CardHeader
+                shadow={false}
+                floated={true}
+                color="transparent"
+                className="pt-6"
+            >
+                <UserImage user={user} />
+            </CardHeader>
+            <CardBody className="bg-ui-kit flex justify-between flex-1 mt-7 rounded-lg">
+                <div className="grid grid-cols-1 w-full max-w-48 divide-y divide-black rounded-md overflow-hidden">
                     {
                         Object.keys(playerInfo).map((key) => {
 
                             return (
-                                <div className="border-b border-black" key={key}>
+                                <Typography key={key} variant="paragraph" className="px-4 py-3">
                                     {key}: {playerInfo[key]}
-                                </div>
+                                </Typography>
                             )
                         })
                     }
                 </div>
                 <div className="">
-                    <div className="rounded-lg p-2.5 border border-black">
-                        <Link to="/settings">
-                            <FaGear className="w-8 h-8 fill-vertex"/>
-                        </Link>
-                    </div>
+                    <Link to="/profile/settings">
+                        <IconButton variant="outlined" size="lg">
+                            <FaGear className="h-8 w-8 fill-vertex" />
+                        </IconButton>
+                    </Link>
                 </div>
-
-            </div>
-        </div>
+            </CardBody>
+        </Card>
     )
 })
 
