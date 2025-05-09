@@ -15,6 +15,7 @@ import cc from "classcat";
 import { Link } from "react-router-dom";
 import AuthForm from './AuthForm';
 import UserPanelStore from '../store/userPanel.store';
+import DropdownAvatar from './DropdownAvatar';
 import { observer } from 'mobx-react-lite';
 
 const Header = observer(({ styles }) => {
@@ -71,10 +72,11 @@ const Header = observer(({ styles }) => {
                         !UserPanelStore.isAuth ?
                             <FaCircleUser onClick={() => UserPanelStore.toggleModal()} className='fill-ui-kit w-12 h-12 cursor-pointer' />
                             :
-                            <Button onClick={() => UserPanelStore.logout()}  className='bg-ui-kit text-dark normal-case rounded-full flex items-center gap-2.5'>
-                                Выйти
-                                <IoMdExit className='scale-150 cursor-pointer' />
-                            </Button>
+                            <DropdownAvatar />
+                            // <Button onClick={() => UserPanelStore.logout()}  className='bg-ui-kit text-dark normal-case rounded-full flex items-center gap-2.5'>
+                            //     Выйти
+                            //     <IoMdExit className='scale-150 cursor-pointer' />
+                            // </Button>
                     }
 
                 </div>
