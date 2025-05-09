@@ -73,10 +73,6 @@ const Header = observer(({ styles }) => {
                             <FaCircleUser onClick={() => UserPanelStore.toggleModal()} className='fill-ui-kit w-12 h-12 cursor-pointer' />
                             :
                             <DropdownAvatar />
-                            // <Button onClick={() => UserPanelStore.logout()}  className='bg-ui-kit text-dark normal-case rounded-full flex items-center gap-2.5'>
-                            //     Выйти
-                            //     <IoMdExit className='scale-150 cursor-pointer' />
-                            // </Button>
                     }
 
                 </div>
@@ -125,11 +121,8 @@ const Header = observer(({ styles }) => {
                     {
                         !UserPanelStore.isAuth ?
                             <FaCircleUser onClick={() => UserPanelStore.toggleModal()} className='fill-ui-kit w-12 h-12 cursor-pointer' />
-                            :
-                            <Button className='bg-ui-kit text-dark normal-case rounded-full flex items-center gap-2.5'>
-                                Выйти
-                                <IoMdExit onClick={() => UserPanelStore.logout()} className='scale-150 cursor-pointer' />
-                            </Button>
+                             :
+                            <DropdownAvatar />
                     }
 
                 </div>

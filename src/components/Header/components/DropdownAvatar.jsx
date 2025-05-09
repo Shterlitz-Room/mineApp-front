@@ -10,8 +10,6 @@ import {
 } from "@material-tailwind/react";
 import {
     Cog6ToothIcon,
-    InboxArrowDownIcon,
-    LifebuoyIcon,
     PowerIcon,
     UserCircleIcon,
 } from "@heroicons/react/24/solid";
@@ -19,17 +17,16 @@ import { createElement, useState } from "react";
 import UserPanelStore from "../store/userPanel.store";
 import { Link } from "react-router-dom";
 
-// profile menu component
 const profileMenuItems = [
     {
         label: "Профиль",
         icon: UserCircleIcon,
-        to: '/profile/1'
+        to: '/profile'
     },
     {
         label: "Найстройки",
         icon: Cog6ToothIcon,
-        to: '/settings'
+        to: '/profile/settings'
     },
     {
         label: "Выйти",
@@ -68,9 +65,8 @@ const DropdownAvatar = observer(({ }) => {
                     const isLastItem = key === profileMenuItems.length - 1;
                     return (
                         to ?
-                            <Link to={to}>
+                            <Link to={to} key={label}>
                                 <MenuItem
-                                    key={label}
                                     onClick={action}
                                     className={`flex items-center gap-2 rounded ${isLastItem
                                         ? "hover:bg-red-500/10 focus:bg-red-500/10 active:bg-red-500/10"

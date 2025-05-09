@@ -28,16 +28,11 @@ function App() {
                 <Route path={":newsCode"} element={<NewsPage />} />
               </Route>
 
-              {/* 
-              TODO:
-              Убрать id из URL запроса
-               */}
-              <Route path={"/profile"}>
-                <Route path={":userId"} element={
-                  <ProtectedRoute>
-                    <ProfilePage />
-                  </ProtectedRoute>
-                } />
+              <Route path={"/profile"} element={
+                <ProtectedRoute>
+                  <ProfilePage />
+                </ProtectedRoute>
+              }>
               </Route>
             </Routes>
 

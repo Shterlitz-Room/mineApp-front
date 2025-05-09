@@ -7,7 +7,6 @@ import {
     CardFooter,
     Typography,
     Input,
-    Checkbox,
 } from "@material-tailwind/react";
 import UserPanelStore from "../store/userPanel.store";
 import adminForm from "../store/adminForm";

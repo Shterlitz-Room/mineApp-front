@@ -19,16 +19,10 @@ function ProfilePageSkeleton() {
 }
 
 const ProfilePage = observer(() => {
-    const { userId } = useParams();
-    const userParamId = parseInt(userId);
     const { user, isLoading } = userPanelStore;
 
     if (isLoading) {
         return ProfilePageSkeleton();
-    }
-
-    if (user.id !== userParamId) {
-        return <Navigate to={`/profile/${user.id}`} replace />;
     }
 
     return (
