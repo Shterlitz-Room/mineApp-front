@@ -1,5 +1,7 @@
 import { makeAutoObservable } from "mobx"
 import axios from "axios"
+import dayjs from "dayjs";
+import { dayjsDefaultDateFormat } from "../../../Utils";
 
 class UserPanelStore {
 
@@ -102,12 +104,17 @@ class UserPanelStore {
                 }
             ).then(({ data }) => {
                 this.isLoading = false
-                this.user = data                
+                this.user = data
+                this.formatUserData()             
             }).catch((error) => {
                     console.error(error);
                 });
                        
         }
+    }
+
+    formatUserData(){
+        this.user.created_at = dayjs(this.user.created_at).format(dayjsDefaultDateFormat)
     }
 
     constructor() {

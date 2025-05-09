@@ -2,6 +2,8 @@ import { observer } from "mobx-react-lite";
 import { useParams, Navigate } from "react-router-dom";
 import userPanelStore from "../components/Header/store/userPanel.store";
 import Skeleton from "react-loading-skeleton";
+import UserInfo from "../components/UserProfile/components/UserInfo";
+import UserStats from "../components/UserProfile/components/UserStats";
 
 
 function ProfilePageSkeleton() {
@@ -30,11 +32,11 @@ const ProfilePage = observer(() => {
     }
 
     return (
-        <div className="flex flex-col">
-            <div className="m-4">
-                <h1>{user.username}</h1>
-                <p>{user.email}</p>
-            </div>
+        <div className="flex flex-col m-4 gap-6">
+           
+            <UserInfo user={user}/>
+            <UserStats user={user}/>
+        
         </div>
     );
 });
