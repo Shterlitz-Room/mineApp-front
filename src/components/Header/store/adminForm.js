@@ -71,6 +71,8 @@ const hooks = {
         localStorage.setItem("token", UserPanelStore.token)
         localStorage.setItem("role", UserPanelStore.currentRole)
 
+        
+
         window.location.replace("/profile")
       })
       .catch((error) => {

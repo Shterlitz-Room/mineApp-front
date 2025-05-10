@@ -10,7 +10,6 @@ const UserImage = observer(({ user }) => {
                 <Typography variant="small" className="leading-6 mb-1 text-gray-500">
                     Дата регистрации: {user.created_at}
                 </Typography>
-                {/* <p className="text-xs text-gray-500 leading-6 mb-1">Дата регистрации: {user.created_at}</p> */}
                 <div className="inline-block  bg-white p-10 rounded-lg mb-1">
                     <FaRegImage className="h-20 w-20" />
                 </div>

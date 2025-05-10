@@ -86,12 +86,12 @@ class UserPanelStore {
         return this.isAuth && this.currentRole === this.roles.ADMIN
     }
 
-    isCurrentUser(userId){       
+    isCurrentUser(userId) {
         return this.user?.id === userId;
     }
 
     initializeAuth() {
-        
+
         if (this.token) {
             this.isLoading = true
             axios.post(
@@ -105,15 +105,15 @@ class UserPanelStore {
             ).then(({ data }) => {
                 this.isLoading = false
                 this.user = data
-                this.formatUserData()             
+                this.formatUserData()
             }).catch((error) => {
-                    console.error(error);
-                });
-                       
+                console.error(error);
+            });
+
         }
     }
 
-    formatUserData(){
+    formatUserData() {
         this.user.created_at = dayjs(this.user.created_at).format(dayjsDefaultDateFormat)
     }
 
@@ -128,7 +128,7 @@ class UserPanelStore {
             localStorage.setItem("role", this.currentRole)
         }
 
-        if(!this.user)
+        if (!this.user)
             this.initializeAuth();
     }
 }

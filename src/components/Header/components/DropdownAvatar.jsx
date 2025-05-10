@@ -52,7 +52,7 @@ const DropdownAvatar = observer(({ }) => {
                     <Avatar
                         variant="circular"
                         size="md"
-                        alt="tania andrew"
+                        alt="Avatar"
                         withBorder={true}
                         color="blue-gray"
                         className=" p-0.5"

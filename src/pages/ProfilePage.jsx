@@ -1,9 +1,9 @@
 import { observer } from "mobx-react-lite";
-import { useParams, Navigate } from "react-router-dom";
 import userPanelStore from "../components/Header/store/userPanel.store";
 import Skeleton from "react-loading-skeleton";
-import UserInfo from "../components/UserProfile/components/UserInfo";
-import UserStats from "../components/UserProfile/components/UserStats";
+import PlayerInfo from "../components/UserProfile/components/PlayerInfo";
+import PlayerStats from "../components/UserProfile/components/PlayerStats";
+import ProfileLocalStore from "../components/UserProfile/store/profileLocal.store";
 
 
 function ProfilePageSkeleton() {
@@ -25,12 +25,19 @@ const ProfilePage = observer(() => {
         return ProfilePageSkeleton();
     }
 
+    let userProfileInfo, userProfileStats;
+    if (user.player_id) {
+        let profileLocalStore = new ProfileLocalStore(user.player_id);
+        userProfileInfo = profileLocalStore.playerInfo
+        userProfileStats = profileLocalStore.playerStats
+    }
+
     return (
         <div className="flex flex-col m-4 gap-6">
-           
-            <UserInfo user={user}/>
-            <UserStats user={user}/>
-        
+
+            <PlayerInfo user={user} userInfo={userProfileInfo} />
+            <PlayerStats user={user} userStats={userProfileStats} />
+
         </div>
     );
 });

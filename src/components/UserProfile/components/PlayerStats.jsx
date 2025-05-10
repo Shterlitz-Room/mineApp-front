@@ -1,9 +1,6 @@
 import { observer } from "mobx-react-lite";
-import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import {
     Card,
-    Input,
-    CardHeader,
     Typography,
 } from "@material-tailwind/react";
 
@@ -16,45 +13,17 @@ const TABLE_HEAD = [
     }
 ];
 
-const TABLE_ROWS = [
-    {
-        indication: "Убитых мобов:",
-        value: "10",
-    },
-    {
-        indication: "Убитых элитных мобов:",
-        value: "10",
-    },
-    {
-        indication: "Количество смертей:",
-        value: "10",
-    },
-    {
-        indication: "Времени в игре:",
-        value: "36 ч",
-    },
-];
+const PlayerStats = observer(({ user, userStats }) => {
 
 
-const UserStats = observer(({ user }) => {
-
-
-    return (
+    return userStats && (
         <Card className="bg-primary">
-            <CardHeader
+            {/* <CardHeader
                 floated={false}
                 shadow={false}
                 className="bg-primary mb-2 rounded-none p-2"
             >
-                <div className="w-full md:w-96 border-black">
-                    <Input
-                        color="black"
-                        label="Найти показатель"
-                        icon={<MagnifyingGlassIcon className="h-5 w-5" />}
-                        disabled 
-                    />
-                </div>
-            </CardHeader>
+            </CardHeader> */}
             <table className="w-full min-w-max table-auto text-left">
                 <thead>
                     <tr>
@@ -75,13 +44,13 @@ const UserStats = observer(({ user }) => {
                     </tr>
                 </thead>
                 <tbody>
-                    {TABLE_ROWS.map(
-                        ({ indication, value}, index) => {
-                            const isLast = index === TABLE_ROWS.length - 1;
+                    {userStats.map(
+                        ({ title, value }, index) => {
+                            const isLast = index === userStats.length - 1;
                             const classes = isLast ? "p-4" : "p-4 border-b border-black";
 
                             return (
-                                <tr key={indication}>
+                                <tr key={title}>
                                     <td className={classes}>
                                         <div className="flex items-center gap-1">
                                             <Typography
@@ -89,7 +58,7 @@ const UserStats = observer(({ user }) => {
                                                 color="blue-gray"
                                                 className="font-bold"
                                             >
-                                                {indication}
+                                                {title}
                                             </Typography>
                                         </div>
                                     </td>
@@ -101,7 +70,7 @@ const UserStats = observer(({ user }) => {
                                             {value}
                                         </Typography>
                                     </td>
-                                    
+
                                 </tr>
                             );
                         },
@@ -112,4 +81,4 @@ const UserStats = observer(({ user }) => {
     );
 })
 
-export default UserStats
+export default PlayerStats

@@ -11,15 +11,7 @@ import {
 } from "@material-tailwind/react";
 
 
-const UserInfo = observer(({ user }) => {
-
-    let playerInfo = {
-        status: "Online",
-        rankingPlace: 1,
-        playerPower: 1000,
-        clan: "Verolf",
-        clanRole: "owner",
-    }
+const PlayerInfo = observer(({ user, userInfo }) => {
 
     return (
         <Card className="bg-primary flex-row p-5">
@@ -32,13 +24,13 @@ const UserInfo = observer(({ user }) => {
                 <UserImage user={user} />
             </CardHeader>
             <CardBody className="bg-ui-kit flex justify-between flex-1 mt-7 rounded-lg">
-                <div className="grid grid-cols-1 w-full max-w-48 divide-y divide-black rounded-md overflow-hidden">
+                <div className="grid grid-cols-1 w-full max-w-64 divide-y divide-black rounded-md overflow-hidden">
                     {
-                        Object.keys(playerInfo).map((key) => {
+                        userInfo && userInfo.map(({ title, value }, key) => {
 
                             return (
                                 <Typography key={key} variant="paragraph" className="px-4 py-3">
-                                    {key}: {playerInfo[key]}
+                                    {title}: {value}
                                 </Typography>
                             )
                         })
@@ -56,4 +48,4 @@ const UserInfo = observer(({ user }) => {
     )
 })
 
-export default UserInfo
+export default PlayerInfo
