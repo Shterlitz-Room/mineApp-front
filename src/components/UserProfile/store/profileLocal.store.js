@@ -4,19 +4,17 @@ import ClansStore from "../../Clans/store/clans.store"
 
 export default class ProfileLocalStore {
 
+    isLoading = false
     currentPlayer = {}
     currentClan = {}
 
     get playerInfo() {
+        if(!this.currentClan) return null
         let clan_role = Object.keys(this.currentClan.roles)[this.currentPlayer.clan_role]
         let playerInfo = [
             {
                 title: "Статус",
                 value: "Online",
-            },
-            {
-                title: "Сила",
-                value: "100",
             },
             {
                 title: "Клан",
@@ -59,10 +57,13 @@ export default class ProfileLocalStore {
     constructor(playerId) {
         makeAutoObservable(this)
 
+        this.isLoading = true
         this.currentPlayer = PlayersStore.getPlayerById(playerId)
+        
 
         if (this.currentPlayer.clan_id)
             this.currentClan = ClansStore.getClansById(this.currentPlayer.clan_id)
-
+        
+        this.isLoading = false
     }
 }

@@ -26,14 +26,19 @@ const PlayerInfo = observer(({ user, userInfo }) => {
             <CardBody className="bg-ui-kit flex justify-between flex-1 mt-7 rounded-lg">
                 <div className="grid grid-cols-1 w-full max-w-64 divide-y divide-black rounded-md overflow-hidden">
                     {
-                        userInfo && userInfo.map(({ title, value }, key) => {
+                        userInfo ?
+                            userInfo.map(({ title, value }, key) => {
 
-                            return (
-                                <Typography key={key} variant="paragraph" className="px-4 py-3">
-                                    {title}: {value}
-                                </Typography>
-                            )
-                        })
+                                return (
+                                    <Typography key={key} variant="paragraph" className="px-4 py-3">
+                                        {title}: {value}
+                                    </Typography>
+                                )
+                            })
+                        :
+                        <Typography variant="h3"> 
+                            Нет информации
+                        </Typography>
                     }
                 </div>
                 <div className="">

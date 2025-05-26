@@ -73,7 +73,6 @@ class UserPanelStore {
                 }
             ).then(({ data }) => {
                 this.isLoading = false
-                console.log(data);
             })
                 .catch((error) => {
                     console.error(error);
@@ -95,7 +94,7 @@ class UserPanelStore {
         if (this.token) {
             this.isLoading = true
             axios.post(
-                process.env.REACT_APP_TOKEN_AUTH,
+                process.env.REACT_APP_LOGIN,
                 {},
                 {
                     headers: {

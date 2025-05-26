@@ -20,23 +20,17 @@ function ProfilePageSkeleton() {
 
 const ProfilePage = observer(() => {
     const { user, isLoading } = userPanelStore;
-
-    if (isLoading) {
-        return ProfilePageSkeleton();
-    }
-
-    let userProfileInfo, userProfileStats;
-    if (user.player_id) {
-        let profileLocalStore = new ProfileLocalStore(user.player_id);
-        userProfileInfo = profileLocalStore.playerInfo
-        userProfileStats = profileLocalStore.playerStats
+    const profileLocalStore = user?.player_id ? new ProfileLocalStore(user.player_id) : null;
+    
+    if (isLoading || profileLocalStore?.isLoading) {
+        return ProfilePageSkeleton()
     }
 
     return (
         <div className="flex flex-col m-4 gap-6">
 
-            <PlayerInfo user={user} userInfo={userProfileInfo} />
-            <PlayerStats user={user} userStats={userProfileStats} />
+            <PlayerInfo user={user} userInfo={profileLocalStore?.playerInfo || null} />
+            <PlayerStats user={user} userStats={profileLocalStore?.playerStats || null} />
 
         </div>
     );
