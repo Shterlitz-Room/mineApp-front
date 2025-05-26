@@ -14,7 +14,8 @@ import { useState } from "react";
 import cc from "classcat";
 import { Link } from "react-router-dom";
 import AuthForm from './AuthForm';
-import DialogFormStore from '../store/DialogFormStore';
+import UserPanelStore from '../store/userPanel.store';
+import DropdownAvatar from './DropdownAvatar';
 import { observer } from 'mobx-react-lite';
 
 const Header = observer(({ styles }) => {
@@ -68,13 +69,10 @@ const Header = observer(({ styles }) => {
                     </div>
 
                     {
-                        !DialogFormStore.isAuth ?
-                            <FaCircleUser onClick={() => DialogFormStore.toggleModal()} className='fill-ui-kit w-12 h-12 cursor-pointer' />
+                        !UserPanelStore.isAuth ?
+                            <FaCircleUser onClick={() => UserPanelStore.toggleModal()} className='fill-ui-kit w-12 h-12 cursor-pointer' />
                             :
-                            <Button onClick={() => DialogFormStore.logout()}  className='bg-ui-kit text-dark normal-case rounded-full flex items-center gap-2.5'>
-                                Выйти
-                                <IoMdExit className='scale-150 cursor-pointer' />
-                            </Button>
+                            <DropdownAvatar />
                     }
 
                 </div>
@@ -121,13 +119,10 @@ const Header = observer(({ styles }) => {
                 }])}>
 
                     {
-                        !DialogFormStore.isAuth ?
-                            <FaCircleUser onClick={() => DialogFormStore.toggleModal()} className='fill-ui-kit w-12 h-12 cursor-pointer' />
-                            :
-                            <Button className='bg-ui-kit text-dark normal-case rounded-full flex items-center gap-2.5'>
-                                Выйти
-                                <IoMdExit onClick={() => DialogFormStore.logout()} className='scale-150 cursor-pointer' />
-                            </Button>
+                        !UserPanelStore.isAuth ?
+                            <FaCircleUser onClick={() => UserPanelStore.toggleModal()} className='fill-ui-kit w-12 h-12 cursor-pointer' />
+                             :
+                            <DropdownAvatar />
                     }
 
                 </div>

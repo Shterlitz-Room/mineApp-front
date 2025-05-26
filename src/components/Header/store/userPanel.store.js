@@ -1,7 +1,9 @@
 import { makeAutoObservable } from "mobx"
 import axios from "axios"
+import dayjs from "dayjs";
+import { dayjsDefaultDateFormat } from "../../../Utils";
 
-class DialogFormStore {
+class UserPanelStore {
 
     roles = {
         USER: "user",
@@ -27,6 +29,8 @@ class DialogFormStore {
             subAction: "Войти"
         }
     ]
+
+    user = null
 
     currentFormContent() {
 
@@ -69,7 +73,6 @@ class DialogFormStore {
                 }
             ).then(({ data }) => {
                 this.isLoading = false
-                console.log(data);
             })
                 .catch((error) => {
                     console.error(error);
@@ -82,6 +85,37 @@ class DialogFormStore {
         return this.isAuth && this.currentRole === this.roles.ADMIN
     }
 
+    isCurrentUser(userId) {
+        return this.user?.id === userId;
+    }
+
+    initializeAuth() {
+
+        if (this.token) {
+            this.isLoading = true
+            axios.post(
+                process.env.REACT_APP_LOGIN,
+                {},
+                {
+                    headers: {
+                        Authorization: `Bearer ${this.token}`
+                    }
+                }
+            ).then(({ data }) => {
+                this.isLoading = false
+                this.user = data
+                this.formatUserData()
+            }).catch((error) => {
+                console.error(error);
+            });
+
+        }
+    }
+
+    formatUserData() {
+        this.user.created_at = dayjs(this.user.created_at).format(dayjsDefaultDateFormat)
+    }
+
     constructor() {
         makeAutoObservable(this)
 
@@ -92,7 +126,10 @@ class DialogFormStore {
         } else {
             localStorage.setItem("role", this.currentRole)
         }
+
+        if (!this.user)
+            this.initializeAuth();
     }
 }
 
-export default new DialogFormStore();
+export default new UserPanelStore();

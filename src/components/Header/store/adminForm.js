@@ -1,7 +1,7 @@
 import MobxReactForm from "mobx-react-form";
 import dvr from "mobx-react-form/lib/validators/DVR";
 import validatorjs from "validatorjs";
-import DialogFormStore from "./DialogFormStore";
+import UserPanelStore from "./userPanel.store";
 import toast from "react-hot-toast";
 import { action } from "mobx";
 
@@ -46,29 +46,37 @@ const fields = [
 
 const hooks = {
   onSuccess(form) {
-    toast.promise(!DialogFormStore.isRegister ?
-      DialogFormStore.login(form.values()) :
-      DialogFormStore.register(form.values()), {
-      loading: "Отправка...",
-      success: action(() => {
-        return `Вы авторизованы!`
-      }),
-      error: action(() => {
-        return "Неверный логин или пароль"
+    toast.promise(!UserPanelStore.isRegister
+      ?
+      UserPanelStore.login(form.values())
+      :
+      UserPanelStore.register(form.values()),
+      {
+        loading: "Отправка...",
+        success: action(() => {
+          return `Вы авторизованы!`
+        }),
+        error: action(() => {
+          return "Неверный логин или пароль"
+        })
       })
-    })
       .then(({ data }) => {
-        DialogFormStore.isLoading = false
-        DialogFormStore.currentRole = data.role
-        DialogFormStore.token = data.remember_token
-        DialogFormStore.isAuth = true
+        UserPanelStore.isLoading = false
+        UserPanelStore.currentRole = data.role
+        UserPanelStore.token = data.remember_token
+        UserPanelStore.isAuth = true
 
-        localStorage.setItem("token", DialogFormStore.token)
-        localStorage.setItem("role", DialogFormStore.currentRole)
+        UserPanelStore.user = data
+
+        localStorage.setItem("token", UserPanelStore.token)
+        localStorage.setItem("role", UserPanelStore.currentRole)
+
+        
+
         window.location.replace("/profile")
       })
       .catch((error) => {
-        DialogFormStore.isLoading = false
+        UserPanelStore.isLoading = false
         console.error(error);
       })
   },

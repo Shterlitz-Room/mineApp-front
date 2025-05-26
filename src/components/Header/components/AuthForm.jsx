@@ -7,9 +7,8 @@ import {
     CardFooter,
     Typography,
     Input,
-    Checkbox,
 } from "@material-tailwind/react";
-import DialogFormStore from "../store/DialogFormStore";
+import UserPanelStore from "../store/userPanel.store";
 import adminForm from "../store/adminForm";
 import { action } from "mobx";
 
@@ -19,8 +18,8 @@ const AuthForm = observer(({ }) => {
     return (
         <Dialog
             size="xs"
-            open={DialogFormStore.modalIsOpen}
-            handler={() => DialogFormStore.toggleModal()}
+            open={UserPanelStore.modalIsOpen}
+            handler={() => UserPanelStore.toggleModal()}
             className="bg-transparent shadow-none"
         >
             <Card className="mx-auto w-full max-w-[24rem]">
@@ -28,7 +27,7 @@ const AuthForm = observer(({ }) => {
                     <CardBody className="flex flex-col gap-4">
                         <Typography variant="h4" color="blue-gray">
                             {
-                                DialogFormStore.currentFormContent().action
+                                UserPanelStore.currentFormContent().action
                             }
                         </Typography>
 
@@ -38,13 +37,13 @@ const AuthForm = observer(({ }) => {
                             color="gray"
                         >
                             {
-                                DialogFormStore.currentFormContent().subHeader
+                                UserPanelStore.currentFormContent().subHeader
                             }
                         </Typography>
 
                         {/* Login */}
                         {
-                            DialogFormStore.isRegister &&
+                            UserPanelStore.isRegister &&
                             <>
                                 <Typography className="-mb-2" variant="h6">
                                     Логин
@@ -95,7 +94,7 @@ const AuthForm = observer(({ }) => {
 
                          {/* Password Confirma */}
                         {
-                            DialogFormStore.isRegister &&
+                            UserPanelStore.isRegister &&
                             <>
                                 <Typography className="-mb-2" variant="h6">
                                     Подтвердите пароль
@@ -117,18 +116,18 @@ const AuthForm = observer(({ }) => {
                     <CardFooter className="pt-0">
                         <Button
                             type="submit"
-                            disabled={DialogFormStore.isLoading}
+                            disabled={UserPanelStore.isLoading}
                             className='bg-ui-kit text-black'
                             onClick={action(adminForm.onSubmit)}
                             fullWidth
                         >
                             {
-                                DialogFormStore.currentFormContent().action
+                                UserPanelStore.currentFormContent().action
                             }
                         </Button>
                         <Typography variant="small" className="mt-4 flex justify-center">
                             {
-                                DialogFormStore.currentFormContent().question
+                                UserPanelStore.currentFormContent().question
                             }
                             <Typography
                                 as="a"
@@ -136,10 +135,10 @@ const AuthForm = observer(({ }) => {
                                 variant="small"
                                 color="blue-gray"
                                 className="ml-1 font-bold"
-                                onClick={() => DialogFormStore.isRegister = !DialogFormStore.isRegister}
+                                onClick={() => UserPanelStore.isRegister = !UserPanelStore.isRegister}
                             >
                                 {
-                                    DialogFormStore.currentFormContent().subAction
+                                    UserPanelStore.currentFormContent().subAction
                                 }
                             </Typography>
                         </Typography>
