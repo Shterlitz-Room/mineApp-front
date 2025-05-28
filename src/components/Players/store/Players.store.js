@@ -1,5 +1,5 @@
 import { makeAutoObservable, runInAction } from "mobx"
-import PlayersItemStore from "./playersItem.store"
+import PlayersItemStore from "./PlayersItem.store"
 import axios from "axios"
 
 class PlayersStore {

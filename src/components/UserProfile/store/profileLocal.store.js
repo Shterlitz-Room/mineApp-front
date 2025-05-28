@@ -1,5 +1,5 @@
 import { makeAutoObservable } from "mobx"
-import PlayersStore from "../../Players/store/players.store"
+import PlayersStore from "../../Players/store/Players.store"
 import ClansStore from "../../Clans/store/clans.store"
 
 export default class ProfileLocalStore {
