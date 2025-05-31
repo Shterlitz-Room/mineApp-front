@@ -1,5 +1,6 @@
 import { action, makeAutoObservable } from "mobx";
 import ClansStore from "../../Clans/store/clans.store";
+import StatsStore from "./stats.store";
 
 class StatsCardStore {
 
@@ -10,10 +11,10 @@ class StatsCardStore {
 
     setSearchValue(value) {
         this.searchValue = value;
-        this.filterData();
+        this.filterSearchList();
     }
 
-    filterData() {
+    filterSearchList() {
         if (!this.searchValue.trim()) {
             this.filteredData = this.currentListItem;
             return;
@@ -35,7 +36,23 @@ class StatsCardStore {
     }
 
     get currentListItem() {
-        return this.list.find((item) => item.id === this.currentListId)
+        let currentItem = this.list.find((item) => item.id === this.currentListId)
+        let indicationStats = []
+
+        if (currentItem)
+            Object.entries(currentItem.stats).map(([key, value]) => {
+                let indication = {
+                    ...StatsStore.indications[key],
+                    value: value,
+                }
+                indicationStats.push(indication)
+            })
+        
+        currentItem = {
+            ...currentItem,
+            indicationStats
+        }
+        return currentItem
     }
 
 

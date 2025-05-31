@@ -15,10 +15,7 @@ const SearchMenu = observer(({ list }) => {
     const handleSearch = (e) => {
         StatsCardStore.setSearchValue(e.target.value);
     };
-
-    // console.log(StatsCardStore.currentListItem.id, StatsCardStore.currentListId);
     
-
     return list?.length > 0 && (
         <Menu
             dismiss={{
@@ -48,8 +45,6 @@ const SearchMenu = observer(({ list }) => {
                                 <MenuItem key={idx}
                                     onClick={action(() => {
                                         StatsCardStore.currentListId = item.id
-                                        // console.log(StatsCardStore.currentListItem.id, StatsCardStore.currentListId);
-    
                                     })}
                                 >
                                     {item.name}

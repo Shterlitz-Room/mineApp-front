@@ -3,7 +3,6 @@ import {
     Card,
     CardHeader,
     Typography,
-    Input,
 } from "@material-tailwind/react";
 
 import SearchMenu from "./SerachMenu";
@@ -24,15 +23,14 @@ const StatsCard = observer(({ header, data }) => {
     useEffect(() => {
         StatsCardStore.setList(data);
     }, [data]);
-    
+
     if (!StatsCardStore.currentListItem) {
-        return null; 
+        return null;
     }
-   
-    const currentData = StatsCardStore.currentListItem?.stats;
 
+    const currentData = StatsCardStore.currentListItem
 
-    return data && (
+    return currentData && (
         <div>
             <Typography variant="h3">
                 {header}
@@ -65,36 +63,38 @@ const StatsCard = observer(({ header, data }) => {
                         </tr>
                     </thead>
                     <tbody>
-                        {Object.entries(currentData).map(
-                            ([title, value], index) => {
-                                const isLast = index === Object.keys(currentData).length - 1;
-                                const classes = isLast ? "p-4" : "p-4 border-b border-black";
+                        {currentData.indicationStats.map((item, idx) => {
+                            const isLast = idx === currentData.indicationStats.length - 1;
+                            const classes = isLast ? "p-4" : "p-4 border-b border-black";
 
-                                return (
-                                    <tr key={title}>
-                                        <td className={classes}>
-                                            <div className="flex items-center gap-1">
-                                                <Typography
-                                                    variant="small"
-                                                    color="blue-gray"
-                                                    className="font-bold"
-                                                >
-                                                    {title}
-                                                </Typography>
-                                            </div>
-                                        </td>
-                                        <td className={classes}>
+                            const title = item.name
+                            const value = item.value
+
+                            return (
+                                <tr key={title}>
+                                    <td className={classes}>
+                                        <div className="flex items-center gap-1">
                                             <Typography
                                                 variant="small"
-                                                className="font-normal text-gray-600"
+                                                color="blue-gray"
+                                                className="font-bold"
                                             >
-                                                {value}
+                                                {title}
                                             </Typography>
-                                        </td>
+                                        </div>
+                                    </td>
+                                    <td className={classes}>
+                                        <Typography
+                                            variant="small"
+                                            className="font-normal text-gray-600"
+                                        >
+                                            {value}
+                                        </Typography>
+                                    </td>
 
-                                    </tr>
-                                );
-                            },
+                                </tr>
+                            );
+                        },
                         )}
                     </tbody>
                 </table>
