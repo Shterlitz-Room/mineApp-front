@@ -6,6 +6,8 @@ export default class PlayersItemStore {
     clan_id = 0
     clan_role = 0
     rank_id = 0
+    name = ''
+    power = 0
 
     stats = {}
 

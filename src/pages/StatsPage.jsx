@@ -3,6 +3,7 @@ import Skeleton from "react-loading-skeleton";
 import StatsCard from "../components/StatsCard/components/StatsCard";
 import PlayersStore from "../components/Players/store/Players.store";
 import clansStore from "../components/Clans/store/clans.store";
+import TopCard from "../components/StatsCard/components/TopCard";
 
 
 function StatsPageSkeleton() {
@@ -22,6 +23,17 @@ function StatsPageSkeleton() {
     )
 }
 
+const topStats = [
+    {
+        header: "Топ кланов",
+        value: clansStore.clans,
+    },
+    {
+        header: "Топ игроков",
+        value: PlayersStore.players,
+    }
+]
+
 const generalStats = [
     {
         header: "Кланы",
@@ -35,12 +47,16 @@ const generalStats = [
 
 const StatsPage = observer(() => {
 
-    if (clansStore.isLoading)
+    if (clansStore.isLoading || PlayersStore.isLoading)
         return StatsPageSkeleton()
-
+    
     return (
         <div className="flex flex-col m-4 gap-6">
-
+            <div className="flex gap-6">
+                {
+                    topStats.map(({ header, value }, idx) => <TopCard header={header} data={value} key={idx} />)
+                }
+            </div>
             {
                 generalStats.map(({ header, value }, idx) => <StatsCard header={header} data={value} key={idx} />)
             }

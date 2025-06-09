@@ -8,7 +8,9 @@ class StatsCardStore {
     searchValue = ""
     list = []
     filteredData = []
+    maxTopPlaces = 10
 
+    //TODO: вынести Seacrh в отдельный класс
     setSearchValue(value) {
         this.searchValue = value;
         this.filterSearchList();
@@ -29,6 +31,11 @@ class StatsCardStore {
     currentFilterList(list) {
         return this.filteredData.length > 0 || this.searchValue.length > 0 ? this.filteredData : list
     }
+    //---
+
+    sortedListByPower(list){
+        return list.slice().sort((a, b) => b.power - a.power);
+    }
 
     setList(data) {
         this.list = data;
@@ -47,7 +54,7 @@ class StatsCardStore {
                 }
                 indicationStats.push(indication)
             })
-        
+
         currentItem = {
             ...currentItem,
             indicationStats
