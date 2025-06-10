@@ -23,6 +23,10 @@ export default class ProfileLocalStore {
             {
                 title: "Роль в клане",
                 value: clan_role,
+            },
+            {
+                title: "Мощь",
+                value: this.currentPlayer.power,
             }
         ]
 

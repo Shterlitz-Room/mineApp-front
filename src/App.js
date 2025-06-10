@@ -8,6 +8,7 @@ import Footer from './components/Footer';
 import cc from 'classcat';
 import ProfilePage from './pages/ProfilePage';
 import { ProtectedRoute } from './pages/ProtectedRoute';
+import StatsPage from './pages/StatsPage';
 
 function App() {
 
@@ -23,6 +24,7 @@ function App() {
           <div className={cc('flex-1 py-5 px-10')}>
             <Routes>
               <Route path={"/"} element={<HomePage />} />
+              <Route path={"/stats"} element={<StatsPage />} />
 
               <Route path={"/news"}>
                 <Route path={":newsCode"} element={<NewsPage />} />
