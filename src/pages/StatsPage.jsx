@@ -47,6 +47,8 @@ const generalStats = [
 
 const StatsPage = observer(() => {
 
+    console.log(clansStore.isLoading, PlayersStore.isLoading);
+    
     if (clansStore.isLoading || PlayersStore.isLoading)
         return StatsPageSkeleton()
     

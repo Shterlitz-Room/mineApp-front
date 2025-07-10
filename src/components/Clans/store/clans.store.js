@@ -11,17 +11,16 @@ class ClansStore {
         axios.get(import.meta.env.VITE_CLANS)
             .then(({ data }) => {
                 runInAction(() => {
-                    data.map((item) => {
-                        this.clans.push(new ClansItemStore(item))
-                    })
-                    this.isLoading = false
-                })
-
+                    this.clans = data.map(item => new ClansItemStore(item));
+                    this.isLoading = false;
+                });
             })
             .catch(({ data }) => {
                 runInAction(() => { this.isLoading = true })
             })
-
+        
+        console.log(this.clans);
+        
     }
 
     getClansById(id) {

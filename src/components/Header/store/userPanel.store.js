@@ -44,13 +44,13 @@ class UserPanelStore {
     login(sendData) {
         this.isLoading = true
 
-        return axios.post(import.meta.env.VITE_APP_LOGIN, sendData)
+        return axios.post(import.meta.env.VITE_LOGIN, sendData)
     }
 
     register(sendData) {
         this.isLoading = true
 
-        return axios.post(import.meta.env.VITE_APP_REGISTER, sendData)
+        return axios.post(import.meta.env.VITE_REGISTER, sendData)
     }
 
     logout() {
@@ -64,7 +64,7 @@ class UserPanelStore {
         localStorage.setItem("role", this.currentRole)
         if (localToken) {
             axios.post(
-                import.meta.env.VITE_APP_LOGOUT,
+                import.meta.env.VITE_LOGOUT,
                 {},
                 {
                     headers: {
@@ -94,7 +94,7 @@ class UserPanelStore {
         if (this.token) {
             this.isLoading = true
             axios.post(
-                import.meta.env.VITE_APP_LOGIN,
+                import.meta.env.VITE_LOGIN,
                 {},
                 {
                     headers: {

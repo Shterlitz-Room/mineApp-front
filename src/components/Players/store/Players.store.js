@@ -8,20 +8,19 @@ class PlayersStore {
 
     fetchPlayers() {
         this.isLoading = true
-        axios.get(import.meta.env.VITE_APP_PLAYER)
+        axios.get(import.meta.env.VITE_PLAYER)
             .then(({ data }) => {
                 runInAction(() => {
-                    data.map((item) => {                        
-                        this.players.push(new PlayersItemStore(item))
-                    })
-                    this.isLoading = false
-                })
-
+                    this.players = data.map(item => new PlayersItemStore(item));
+                    this.isLoading = false;
+                });
             })
             .catch(({ data }) => {
                 runInAction(() => { this.isLoading = true })
             })
 
+        console.log(this.players);
+        
     }
 
     getPlayerById(id) {
