@@ -8,7 +8,7 @@ class ClansStore {
 
     fetchClans() {
         this.isLoading = true
-        axios.get(process.env.REACT_APP_CLANS)
+        axios.get(import.meta.env.VITE_CLANS)
             .then(({ data }) => {
                 runInAction(() => {
                     data.map((item) => {

@@ -1,4 +1,4 @@
-import { ReactComponent as HeaderLogo } from './../../../assets/icons/HeaderLogo.svg';
+import HeaderLogo from './../../../assets/icons/HeaderLogo.svg?react';
 import { GiSwordsEmblem } from "react-icons/gi";
 import { IoMap } from "react-icons/io5";
 import { IoStatsChartSharp } from "react-icons/io5";
@@ -121,7 +121,7 @@ const Header = observer(({ styles }) => {
                     {
                         !UserPanelStore.isAuth ?
                             <FaCircleUser onClick={() => UserPanelStore.toggleModal()} className='fill-ui-kit w-12 h-12 cursor-pointer' />
-                             :
+                            :
                             <DropdownAvatar />
                     }
 

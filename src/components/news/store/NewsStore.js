@@ -17,7 +17,7 @@ class NewsStore {
 
     fetchNews() {
         this.isLoading = true
-        axios.get(process.env.REACT_APP_NEWS)
+        axios.get(import.meta.env.VITE_APP_NEWS)
             .then(({ data }) => {
                 runInAction(() => {
                     data.map((item) => {

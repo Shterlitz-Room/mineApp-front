@@ -8,7 +8,7 @@ class PlayersStore {
 
     fetchPlayers() {
         this.isLoading = true
-        axios.get(process.env.REACT_APP_PLAYER)
+        axios.get(import.meta.env.VITE_APP_PLAYER)
             .then(({ data }) => {
                 runInAction(() => {
                     data.map((item) => {                        
