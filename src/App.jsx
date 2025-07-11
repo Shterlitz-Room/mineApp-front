@@ -9,6 +9,8 @@ import cc from 'classcat';
 import ProfilePage from './pages/ProfilePage';
 import { ProtectedRoute } from './pages/ProtectedRoute';
 import StatsPage from './pages/StatsPage';
+import ClansStore from './components/Clans/store/clans.store';
+import PlayersStore from './components/Players/store/Players.store';
 
 function App() {
 
@@ -24,7 +26,7 @@ function App() {
           <div className={cc('flex-1 py-5 px-10')}>
             <Routes>
               <Route path={"/"} element={<HomePage />} />
-              <Route path={"/stats"} element={<StatsPage />} />
+              <Route path={"/stats"} element={<StatsPage ClansStore={ClansStore} PlayersStore={PlayersStore}/>} />
 
               <Route path={"/news"}>
                 <Route path={":newsCode"} element={<NewsPage />} />
