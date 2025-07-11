@@ -17,10 +17,7 @@ class PlayersStore {
             })
             .catch(({ data }) => {
                 runInAction(() => { this.isLoading = true })
-            })
-
-        console.log(this.players);
-        
+            })        
     }
 
     getPlayerById(id) {

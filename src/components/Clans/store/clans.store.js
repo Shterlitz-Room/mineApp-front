@@ -19,8 +19,6 @@ class ClansStore {
                 runInAction(() => { this.isLoading = true })
             })
         
-        console.log(this.clans);
-        
     }
 
     getClansById(id) {
