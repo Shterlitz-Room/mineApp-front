@@ -17,6 +17,7 @@ class NewsStore {
 
     fetchNews() {
         this.isLoading = true
+        this.news = []
         axios.get(import.meta.env.VITE_NEWS)
             .then(({ data }) => {
                 runInAction(() => {
@@ -32,7 +33,7 @@ class NewsStore {
 
             })
             .catch(({ data }) => {
-                runInAction(() => { this.isLoading = true })
+                runInAction(() => { this.isLoading = false })
             })
 
     }

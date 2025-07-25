@@ -16,7 +16,7 @@ const NewsPage = observer(() => {
     const newsItem = NewsStore.getNewsById(parseInt(newsCode));
 
     useEffect(() => {
-        if (!newsItem || !NewsStore.isLoading) {
+        if (!newsItem && !NewsStore.isLoading) {
 
             NewsStore.fetchNews()
         }
