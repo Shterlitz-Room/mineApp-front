@@ -1,6 +1,6 @@
 import { observer } from "mobx-react-lite";
 import { useParams } from "react-router-dom";
-import NewsStore from "../components/news/store/NewsStore";
+import NewsStore from "../components/News/store/newsStore";
 import { useEffect } from "react";
 import Skeleton from "react-loading-skeleton";
 import SkeletonCondition from "../components/SkeletonCondition/components/SkeletonCondition";

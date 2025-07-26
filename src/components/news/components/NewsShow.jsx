@@ -1,5 +1,5 @@
 import { observer } from "mobx-react-lite";
-import NewsStore from "../store/NewsStore";
+import NewsStore from "../store/newsStore";
 import NewsItem from "./NewsItem";
 import { Pagination } from "../../Pagination/components/Pagination";
 import Skeleton from "react-loading-skeleton";
