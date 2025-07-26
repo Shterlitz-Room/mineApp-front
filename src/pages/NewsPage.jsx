@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import NewsStore from "../components/News/store/newsStore";
 import Skeleton from "react-loading-skeleton";
 import SkeletonCondition from "../components/SkeletonCondition/components/SkeletonCondition";
+import NotFoundPage from "./NotFoundPage";
 
 function NewsPageSkeleton() {
     return (
@@ -10,10 +11,12 @@ function NewsPageSkeleton() {
     )
 }
 
-//TODO: либо сделать как с профилем (без id в url), либо выводить сообщение ошибки
 const NewsPage = observer(() => {
     const { newsCode } = useParams()
     const newsItem = NewsStore.getNewsById(parseInt(newsCode));
+
+    if(!newsItem)
+        return <NotFoundPage />
 
     let htmlContent = newsItem?.markup
 
