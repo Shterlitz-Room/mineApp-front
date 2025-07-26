@@ -1,9 +1,8 @@
 import { observer } from "mobx-react-lite";
-import { Button } from "@material-tailwind/react";
+import { Button, Typography } from "@material-tailwind/react";
 import { Link } from "react-router-dom";
-import cc from "classcat";
 
-const NewsItem = observer(({ news, styles }) => {
+const NewsItem = observer(({ news }) => {
 
     let htmlContent = news.markup
     htmlContent.__html = news.sliceContent
@@ -13,14 +12,14 @@ const NewsItem = observer(({ news, styles }) => {
             <div className="bg-primary rounded-lg">
                 <div className="p-5">
                     <div className="flex-col flex lg:flex-row items-center justify-between">
-                        <h2 className={cc([styles?.title])}>{news.title}</h2>
-                        <p className={cc([styles?.datetime])}>{news.created_at}</p>
+                        <Typography variant="h4">{news.title}</Typography>
+                        <Typography variant="h6">{news.updateTime}</Typography>                        
                     </div>
                     <div className="relative flex-col flex lg:flex-row items-center lg:items-start justify-between pt-3 gap-10">
                         <div className="text-center lg:text-left order-2 lg:order-none">
                             <div className="text-justify" dangerouslySetInnerHTML={htmlContent} />
                             <Link to={`/news/${news.id}`}>
-                                <div className={cc({ "lg:absolute bottom-0 ": !styles })}>
+                                <div className="lg:absolute bottom-0">
                                     <Button className='bg-ui-kit text-dark rounded-full mt-4'>
                                         More
                                     </Button>

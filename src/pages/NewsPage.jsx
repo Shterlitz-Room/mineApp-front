@@ -1,7 +1,6 @@
 import { observer } from "mobx-react-lite";
 import { useParams } from "react-router-dom";
 import NewsStore from "../components/News/store/newsStore";
-import { useEffect } from "react";
 import Skeleton from "react-loading-skeleton";
 import SkeletonCondition from "../components/SkeletonCondition/components/SkeletonCondition";
 
@@ -11,16 +10,10 @@ function NewsPageSkeleton() {
     )
 }
 
+//TODO: либо сделать как с профилем (без id в url), либо выводить сообщение ошибки
 const NewsPage = observer(() => {
     const { newsCode } = useParams()
     const newsItem = NewsStore.getNewsById(parseInt(newsCode));
-
-    useEffect(() => {
-        if (!newsItem && !NewsStore.isLoading) {
-
-            NewsStore.fetchNews()
-        }
-    }, [newsCode, newsItem])
 
     let htmlContent = newsItem?.markup
 

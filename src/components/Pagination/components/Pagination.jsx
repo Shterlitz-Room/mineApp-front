@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { observer } from "mobx-react-lite";
-import PaginationStore from "../stores/PaginationStore";
+import PaginationStore from "../stores/paginationStore";
 import { PaginationUIControl } from "./PaginationUIControl";
 import { runInAction } from "mobx";
 
