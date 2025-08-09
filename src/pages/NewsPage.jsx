@@ -1,9 +1,9 @@
 import { observer } from "mobx-react-lite";
 import { useParams } from "react-router-dom";
-import NewsStore from "../components/news/store/NewsStore";
-import { useEffect } from "react";
+import NewsStore from "../components/News/store/newsStore";
 import Skeleton from "react-loading-skeleton";
 import SkeletonCondition from "../components/SkeletonCondition/components/SkeletonCondition";
+import NotFoundPage from "./NotFoundPage";
 
 function NewsPageSkeleton() {
     return (
@@ -15,12 +15,8 @@ const NewsPage = observer(() => {
     const { newsCode } = useParams()
     const newsItem = NewsStore.getNewsById(parseInt(newsCode));
 
-    useEffect(() => {
-        if (!newsItem && !NewsStore.isLoading) {
-
-            NewsStore.fetchNews()
-        }
-    }, [newsCode, newsItem])
+    if(!newsItem)
+        return <NotFoundPage />
 
     let htmlContent = newsItem?.markup
 

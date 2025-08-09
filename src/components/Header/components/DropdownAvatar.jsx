@@ -56,7 +56,7 @@ const DropdownAvatar = observer(({ }) => {
                         withBorder={true}
                         color="blue-gray"
                         className=" p-0.5"
-                        src="https://docs.material-tailwind.com/img/face-2.jpg"
+                        src={UserPanelStore.user?.image_base64 || 'https://docs.material-tailwind.com/img/face-2.jpg'}
                     />
                 </Button>
             </MenuHandler>

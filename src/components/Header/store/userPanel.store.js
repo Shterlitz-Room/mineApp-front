@@ -1,4 +1,4 @@
-import { makeAutoObservable } from "mobx"
+import { makeAutoObservable, runInAction } from "mobx"
 import axios from "axios"
 import dayjs from "dayjs";
 import { dayjsDefaultDateFormat } from "../../../Utils";
@@ -111,6 +111,35 @@ class UserPanelStore {
 
         }
     }
+
+    uploadAvatar(userId, file) {
+        const formData = new FormData();
+        formData.append("avatar", file);
+
+        this.isLoading = true;
+
+        axios.post(
+            import.meta.env.VITE_AVATAR + `${userId}`,
+            formData,
+            {
+                headers: {
+                    Authorization: `Bearer ${this.token}`,
+                }
+            }
+        ).then(({ data }) => {
+            runInAction(() => {
+                this.user.image_base64 = data.base_64;
+                this.isLoading = false;
+            });
+
+            console.log('Аватар успешно обновлен!');
+
+        }).catch((error) => {
+            this.isLoading = false;
+            console.error(error);
+        });
+    }
+
 
     formatUserData() {
         this.user.created_at = dayjs(this.user.created_at).format(dayjsDefaultDateFormat)

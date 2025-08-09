@@ -1,6 +1,4 @@
 import { makeAutoObservable, runInAction } from "mobx";
-import dayjs from "dayjs";
-import { dayjsRuDefaultDateTimeFormat } from "../../../Utils";
 import NewsItemStore from "./NewsItemStore";
 import axios from "axios";
 

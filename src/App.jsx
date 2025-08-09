@@ -23,7 +23,7 @@ function App() {
       <SuspenseWrapper>
         <div className='min-h-dvh flex flex-col'>
           <Header styles={defaulStyles} />
-          <div className={cc('flex-1 py-5 px-10')}>
+          <div className={cc('flex-1 py-5 px-10 relative')}>
             <Routes>
               <Route path={"/"} element={<HomePage />} />
               <Route path={"/stats"} element={<StatsPage ClansStore={ClansStore} PlayersStore={PlayersStore}/>} />

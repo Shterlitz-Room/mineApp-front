@@ -64,8 +64,7 @@ export default class ProfileLocalStore {
         this.isLoading = true
         this.currentPlayer = PlayersStore.getPlayerById(playerId)
         
-
-        if (this.currentPlayer.clan_id)
+        if (this.currentPlayer?.clan_id)
             this.currentClan = ClansStore.getClansById(this.currentPlayer.clan_id)
         
         this.isLoading = false
