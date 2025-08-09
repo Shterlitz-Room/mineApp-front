@@ -128,7 +128,7 @@ class UserPanelStore {
             }
         ).then(({ data }) => {
             runInAction(() => {
-                this.user.image_base64 = data.base_64; // обновляем аватар в observable
+                this.user.image_base64 = data.base_64;
                 this.isLoading = false;
             });
 
